@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 11 · Electromagnetic Induction — Mr / Omar Abd Al Hady</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+/* ===== Ink & Cobalt manga theme ===== */
+:root{--bg:#fff;--card:#fff;--ink:#111;--muted:#5b5f6a;--blue:#1f4fd8;--orange:#ff7a1a;--green:#0f9d58;--red:#d93025;--dot:#0000001f;--grid:#1111111c;--sh:#111;--tint:#1f4fd812}
+[data-theme=dark]{--bg:#0d0f14;--card:#151924;--ink:#f2f2f2;--muted:#9aa1b2;--blue:#5b84ff;--dot:#ffffff1a;--grid:#ffffff22;--sh:#000;--tint:#5b84ff1f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-weight:700;font-size:14px;
+ background-image:radial-gradient(var(--dot) 1.3px,transparent 1.4px);background-size:18px 18px}
+.wrap{max-width:1560px;margin:0 auto;padding:16px 16px 26px}
+.panel{position:relative;background:var(--card);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--blue);padding:16px 14px 14px}
+.lbl{position:absolute;top:-4px;left:-4px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.12em;padding:2px 9px;z-index:3}
+.btn{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);padding:7px 13px;cursor:pointer;font-size:14px;transition:none}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--sh)}
+.btn.pri,.btn.act{background:var(--blue);color:#fff}
+.btn.sm{padding:5px 9px;font-size:13px;box-shadow:3px 3px 0 var(--sh)}
+.btn.sm:active{transform:translate(3px,3px)}
+.btn.tog.act{background:var(--blue);color:#fff}
+/* header */
+.hdr{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:26px;padding-top:18px}
+.hl{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.logo{font-family:'Lalezar',cursive;font-weight:400;font-size:32px;background:#111;color:#fff;padding:2px 18px 6px;transform:skewX(-6deg);box-shadow:5px 5px 0 var(--orange);border:2px solid #111;white-space:nowrap;line-height:1.25}
+[data-theme=dark] .logo{border-color:#f2f2f2}
+.logo i{color:var(--orange);font-style:normal;margin:0 4px}
+.ttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{background:var(--blue);color:#fff;border:2px solid var(--ink);padding:1px 9px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.ttl h1{font-family:'Lalezar',cursive;font-weight:400;font-size:34px;margin:0;line-height:1.1}
+.hr{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:relative}
+.phone{border:3px solid var(--ink);padding:6px 12px;display:flex;gap:7px;align-items:center;font-size:15px;background:var(--card)}
+.phone svg{width:18px;height:18px;fill:var(--ink)}
+#chip{font-family:'Lalezar',cursive;font-weight:400;font-size:21px;padding:2px 14px}
+#dlist{display:none;position:absolute;right:0;top:56px;z-index:60;width:min(420px,92vw);max-height:60vh;overflow:auto;background:var(--card);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--orange);padding:10px}
+#dlist.open{display:block}
+#dlist h4{margin:8px 0 4px;font-size:12px;letter-spacing:.1em;background:var(--ink);color:var(--bg);display:inline-block;padding:1px 8px}
+#dlist .it{border:2px solid var(--ink);padding:4px 8px;margin:4px 0;font-size:13px}
+#dlist .it.no{color:var(--muted);border-style:dashed}
+#dlist .it b{font-family:'Lalezar';font-weight:400;font-size:16px}
+/* layout */
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:26px;margin-bottom:26px;align-items:start}
+.col{display:flex;flex-direction:column;gap:26px;min-width:0}
+.sim{padding:16px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px 4px}
+.tab{font:inherit;font-weight:800;font-size:14px;color:var(--ink);background:var(--card);border:3px solid var(--ink);padding:6px 11px;cursor:pointer}
+.tab.act{background:var(--blue);color:#fff;box-shadow:4px 4px 0 #000}
+.stitle{padding:6px 16px 6px}
+.stitle h2{font-family:'Lalezar';font-weight:400;font-size:24px;margin:0;line-height:1.15}
+.cap{color:var(--muted);font-size:13px}
+#scene{width:100%;height:540px;display:block;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);touch-action:pan-y;cursor:default}
+#scene.drag{touch-action:none;cursor:grab}
+.ctrow{display:flex;flex-wrap:wrap;gap:10px;padding:12px 14px 14px;align-items:center}
+.ctrow .sp{flex:1}
+#controls{max-height:540px;overflow-y:auto;overflow-x:hidden;padding:6px 8px 4px 2px}
+.grp{border:2px solid var(--ink);padding:14px 10px 8px;margin:10px 0 14px;position:relative}
+.gt{position:absolute;top:-11px;left:8px;background:var(--card);padding:0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sl{margin-bottom:8px}.sl.off,.seg.off{opacity:.35;pointer-events:none}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sn{font-size:13px}
+.sv{font-family:'Lalezar';font-weight:400;color:var(--blue);font-size:23px;line-height:1}
+.sv small{font-family:'Cairo';font-size:12px;color:var(--muted);font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:2px 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:var(--card);border:3px solid var(--ink)}
+input[type=range]::-moz-range-track{height:6px;background:var(--card);border:3px solid var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:22px;margin-top:-9px;background:var(--blue);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 #000}
+input[type=range]::-moz-range-thumb{width:16px;height:18px;background:var(--blue);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 #000}
+.seg,.brow{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 8px}
+.note{font-size:12.5px;color:var(--muted);border-left:4px solid var(--orange);padding:2px 8px;margin-top:6px;min-height:18px}
+.eq{border:2px solid var(--ink);padding:7px 9px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;font-size:13.5px;line-height:1.35;background:var(--card)}
+.eq.f{box-shadow:4px 4px 0 var(--orange)}
+.eq.on{background:var(--tint)}
+.eq small{color:var(--muted);font-size:12.5px}
+.eq b{color:var(--blue);font-weight:800}
+.info{position:relative;cursor:help;color:var(--blue);font-size:16px;line-height:1;flex:none}
+.tip{display:none;position:absolute;right:0;top:22px;width:240px;z-index:30;background:var(--ink);color:var(--bg);padding:7px 9px;font-size:12.5px;font-weight:600;line-height:1.35;text-align:left}
+.info:hover .tip,.info:focus .tip{display:block}
+.gp{padding-top:22px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.card{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--blue);padding:6px 10px 8px;background:var(--card);min-width:0}
+.card .k{font-size:12.5px;color:var(--muted)}
+.card .n{font-family:'Lalezar';font-weight:400;font-size:27px;color:var(--blue);line-height:1.15;overflow-wrap:anywhere}
+.card .n small{font-family:'Cairo';font-size:12.5px;color:var(--muted);margin-left:4px;font-weight:700}
+#graph{width:100%;height:340px;display:block;border:3px solid var(--ink)}
+footer{text-align:center;margin-top:24px;font-weight:800;font-size:14px;color:var(--muted)}
+/* toasts */
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:12px;z-index:100;pointer-events:none}
+.toast{width:min(340px,90vw);background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--blue);transform:translateX(120%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.toast.show{transform:none}
+.toast .tt{background:#111;color:#fff;font-size:11px;letter-spacing:.14em;padding:2px 9px;display:inline-block;margin:-3px 0 0 -3px;border:3px solid var(--ink);border-bottom:none}
+[data-theme=dark] .toast .tt{background:#f2f2f2;color:#111}
+.toast .tb{display:flex;gap:10px;padding:9px 11px 10px;align-items:flex-start}
+.star{flex:none;width:30px;height:30px;background:var(--orange);color:#111;border:3px solid var(--ink);display:grid;place-items:center;font-size:17px}
+.tn{font-family:'Lalezar';font-weight:400;font-size:20px;line-height:1.1}
+.tx{font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
+@media(max-width:1000px){
+ .row2{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #scene{height:420px}
+ #controls{max-height:none}
+}
+@media(max-width:520px){.ttl h1{font-size:26px}.logo{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="panel hdr">
+  <div class="hl">
+   <div class="logo">Mr<i>/</i>Omar Abd Al Hady</div>
+   <div class="ttl"><span class="tag">LESSON 11</span><h1>Electromagnetic Induction</h1></div>
+  </div>
+  <div class="hr">
+   <div class="phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>01550079074</div>
+   <button class="btn" id="chip" title="Discoveries">★ 0/0</button>
+   <button class="btn" id="moon" title="Dark mode">☾</button>
+   <button class="btn pri" id="fs">⛶ Full screen</button>
+   <div id="dlist"></div>
+  </div>
+ </header>
+
+ <section class="row2">
+  <div class="panel sim">
+   <span class="lbl">SIMULATION</span>
+   <div class="tabs" id="tabs"></div>
+   <div class="stitle"><h2 id="stitle"></h2><div class="cap" id="scap"></div></div>
+   <canvas id="scene"></canvas>
+   <div class="ctrow">
+    <button class="btn pri" id="bplay">❚❚ Pause</button>
+    <button class="btn" id="breset">↺ Reset</button>
+    <button class="btn" id="bslow">Slow ×0.25</button>
+    <span class="sp"></span>
+    <span id="togs" style="display:contents"></span>
+   </div>
+  </div>
+  <div class="col">
+   <div class="panel"><span class="lbl">CONTROLS</span><div id="controls"></div></div>
+   <div class="panel"><span class="lbl">LIVE EQUATIONS</span><div id="eqs" style="margin-top:6px"></div></div>
+  </div>
+ </section>
+
+ <section class="panel gp">
+  <span class="lbl">LIVE GRAPH</span>
+  <div class="cards" id="cards"></div>
+  <canvas id="graph"></canvas>
+ </section>
+ <footer>Mr / Omar Abd Al Hady · 01550079074</footer>
+</div>
+<div id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+/* =====================================================================
+   FRAMEWORK: helpers, state, controls builders, loop
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const h=(t,c,html)=>{const e=document.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const sgn=x=>x>0?1:x<0?-1:0;
+const PI=Math.PI, E_CH=1.6e-19;
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function sci(x,d){d=d==null?2:d;if(!isFinite(x))return '—';if(x===0)return '0';let e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);let ms=m.toFixed(d);if(Math.abs(+ms)>=10){m/=10;e++;ms=m.toFixed(d)}return ms+'×10'+String(e).split('').map(c=>SUP[c]).join('')}
+function fv(x,d){d=d==null?2:d;if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return (0).toFixed(d);if(Math.abs(x)<Math.pow(10,-d)/2)return sci(x);return x.toFixed(d)}
+function nice(m){if(!(m>0))return 1;const e=Math.pow(10,Math.floor(Math.log10(m)));const f=m/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e}
+function tk(v){const a=Math.abs(v);if(a<1e-12)return '0';if(a>=100)return v.toFixed(0);if(a>=1)return ''+(+v.toFixed(1));if(a>=0.01)return ''+(+v.toFixed(3));return sci(v,1)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+const G={play:true,slow:false,idx:-1,inst:null,found:new Set(),theme:'light',k:1,ox:0,oy:0};
+const TABS=[];
+let X=null,C={};
+const sceneCv=$('#scene'),graphCv=$('#graph');
+function readC(){const s=getComputedStyle(document.documentElement);const g=n=>s.getPropertyValue(n).trim();
+ C={ink:g('--ink'),card:g('--card'),muted:g('--muted'),blue:g('--blue'),orange:g('--orange'),green:g('--green'),red:g('--red'),grid:g('--grid'),sh:g('--sh'),paper:g('--bg')}}
+
+/* ---------- discoveries ---------- */
+function total(){return TABS.reduce((a,t)=>a+t.disc.length,0)}
+function updChip(){$('#chip').textContent='★ '+G.found.size+'/'+total()}
+function toast(title,text){
+ const t=h('div','toast','<div class="tt">SYSTEM · NEW DISCOVERY</div><div class="tb"><div class="star">★</div><div><div class="tn"></div><div class="tx"></div></div></div>');
+ t.querySelector('.tn').textContent=title;t.querySelector('.tx').textContent=text;
+ $('#toasts').appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+ setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),450)},4200)}
+function D(id){
+ const m=TABS[G.idx];const key=m.id+'.'+id;if(G.found.has(key))return;
+ const d=m.disc.find(x=>x[0]===id);if(!d)return;
+ G.found.add(key);lsSet('l11_found',JSON.stringify([...G.found]));toast(d[1],d[2]);updChip()}
+function renderList(){
+ let s='';TABS.forEach(m=>{s+='<h4>'+m.name+'</h4>';m.disc.forEach(d=>{const f=G.found.has(m.id+'.'+d[0]);
+  s+=f?'<div class="it"><b>★ '+d[1]+'</b><br>'+d[2]+'</div>':'<div class="it no">Hidden – keep experimenting…</div>'})});
+ $('#dlist').innerHTML=s}
+
+/* ---------- canvas fit (HiDPI) ---------- */
+function fit(cv){
+ const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2.5);
+ const w=Math.max(10,Math.round(r.width)),hh=Math.max(10,Math.round(r.height));
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(hh*d)){cv.width=Math.round(w*d);cv.height=Math.round(hh*d)}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return{c,w,h:hh}}
+
+/* ---------- ink-style drawing helpers (use global X) ---------- */
+function strokeInk(w){X.lineWidth=w||3;X.strokeStyle=C.ink;X.lineJoin='miter';X.lineCap='butt'}
+function rectI(x,y,w,hh,fill,sh,so){so=so==null?6:so;if(sh){X.fillStyle=sh;X.fillRect(x+so,y+so,w,hh)}X.fillStyle=fill;X.fillRect(x,y,w,hh);strokeInk(4);X.strokeRect(x,y,w,hh)}
+function txt(s,x,y,size,col,align,font,wt){X.font=(wt||800)+' '+(size||16)+'px '+(font||'Cairo');X.fillStyle=col||C.ink;X.textAlign=align||'center';X.textBaseline='middle';X.fillText(s,x,y)}
+function lal(s,x,y,size,col,align){txt(s,x,y,size,col,align,'Lalezar',400)}
+function lalo(s,x,y,size,col){X.font='400 '+size+'px Lalezar';X.textAlign='center';X.textBaseline='middle';X.lineJoin='round';X.lineWidth=6;X.strokeStyle=C.ink;X.strokeText(s,x,y);X.fillStyle=col;X.fillText(s,x,y)}
+function line(x1,y1,x2,y2,col,w){X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.strokeStyle=col||C.ink;X.lineWidth=w||3;X.stroke()}
+function dash(on){X.setLineDash(on?[10,8]:[])}
+function circ(x,y,r,fill,lw){X.beginPath();X.arc(x,y,r,0,7);if(fill){X.fillStyle=fill;X.fill()}if(lw!==0){strokeInk(lw||3);X.stroke()}}
+function arrow(x1,y1,x2,y2,col,lw,label,lx,ly){
+ lw=lw||6;const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<3)return;const ux=dx/L,uy=dy/L,hl=Math.min(24,L*.55),hw=11;
+ const bx=x2-ux*hl,by=y2-uy*hl;X.lineCap='butt';line(x1,y1,bx,by,C.ink,lw+4);line(x1,y1,bx,by,col,lw);
+ X.beginPath();X.moveTo(x2,y2);X.lineTo(bx-uy*hw,by+ux*hw);X.lineTo(bx+uy*hw,by-ux*hw);X.closePath();X.fillStyle=col;X.fill();strokeInk(3);X.stroke();
+ if(label)txt(label,lx==null?x2:lx,ly==null?y2-18:ly,17,col)}
+function hatch(x,y,w,hh,sp,col){X.save();X.beginPath();X.rect(x,y,w,hh);X.clip();X.strokeStyle=col||C.ink;X.lineWidth=2;X.beginPath();for(let i=-hh;i<w;i+=sp||12){X.moveTo(x+i,y+hh);X.lineTo(x+i+hh,y)}X.stroke();X.restore()}
+function mkPath(pts){const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return{pts,cum,L:cum[cum.length-1]||1}}
+function atPath(p,d){d=((d%p.L)+p.L)%p.L;let i=1;while(i<p.cum.length-1&&p.cum[i]<d)i++;const a=p.pts[i-1],b=p.pts[i],sg=(p.cum[i]-p.cum[i-1])||1,t=(d-p.cum[i-1])/sg;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function polyline(pts,col,w){X.beginPath();pts.forEach((p,i)=>i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]));X.strokeStyle=col;X.lineWidth=w;X.lineJoin='round';X.stroke()}
+function dots(path,phase,n,col,r){for(let i=0;i<n;i++){const q=atPath(path,phase+i*path.L/n);circ(q[0],q[1],r||5,col,2)}}
+function quad(a,c,b,n){n=n||14;const r=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;r.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]])}return r}
+/* centre-zero dial, val in -1..1 */
+function dial(cx,cy,r,val,col){
+ X.beginPath();X.arc(cx,cy,r,1.5*PI-1.06,1.5*PI+1.06);X.lineTo(cx,cy);X.closePath();X.fillStyle=C.card;X.fill();strokeInk(3);X.stroke();
+ for(let k=-5;k<=5;k++){const a=-PI/2+k/5*0.96;line(cx+Math.cos(a)*r*.8,cy+Math.sin(a)*r*.8,cx+Math.cos(a)*r*.94,cy+Math.sin(a)*r*.94,C.ink,k===0?4:2)}
+ const a=-PI/2+clamp(val,-1,1)*0.96;line(cx,cy,cx+Math.cos(a)*r*.86,cy+Math.sin(a)*r*.86,col||C.orange,5);circ(cx,cy,6,C.ink,0);
+ txt('L',cx-r*.72,cy-r*.28,12,C.muted);txt('R',cx+r*.72,cy-r*.28,12,C.muted)}
+/* resistor box */
+function resBox(x,y,w,label){rectI(x-w/2,y-13,w,26,C.card,null);txt(label,x,y+1,13,C.ink)}
+
+/* ---------- graph helpers ---------- */
+function axes(x,y,w,hh,x0,x1,y0,y1,o){
+ o=o||{};const Xf=t=>x+(t-x0)/(x1-x0)*w,Yf=v=>y+hh-(v-y0)/(y1-y0)*hh;
+ X.fillStyle=C.card;X.fillRect(x,y,w,hh);
+ const nx=o.nx||6,ny=o.ny||4;
+ for(let i=0;i<=nx;i++){const gx=x+w*i/nx;line(gx,y,gx,y+hh,C.grid,1);if(!o.nolabx)txt(o.fx?o.fx(x0+(x1-x0)*i/nx):(x0+(x1-x0)*i/nx).toFixed(o.dx==null?1:o.dx),gx,y+hh+13,12,C.muted)}
+ for(let j=0;j<=ny;j++){const gy=y+hh*j/ny;line(x,gy,x+w,gy,C.grid,1);txt(tk(y0+(y1-y0)*(ny-j)/ny),x-6,gy,12,C.muted,'right')}
+ if(y0<0&&y1>0)line(x,Yf(0),x+w,Yf(0),C.ink,2);
+ strokeInk(2);X.strokeRect(x,y,w,hh);
+ if(o.xl)txt(o.xl,x+w,y+hh+30,13,C.muted,'right');
+ if(o.yl)txt(o.yl,x,y-11,13,C.muted,'left');
+ return{X:Xf,Y:Yf}}
+function series(pts,ax,col,w){if(pts.length<2)return;X.beginPath();pts.forEach((p,i)=>{const px=ax.X(p[0]),py=ax.Y(p[1]);i?X.lineTo(px,py):X.moveTo(px,py)});X.strokeStyle=col;X.lineWidth=w||3;X.lineJoin='round';X.stroke()}
+
+/* ---------- control builders ---------- */
+function grp(root,title){const d=h('div','grp','<div class="gt">'+title+'</div>');root.appendChild(d);return d}
+function dec(step){const s=String(step);return s.indexOf('.')>=0?s.split('.')[1].length:0}
+function sl(body,P,key,label,min,max,step,unit,cb){
+ const row=h('div','sl'),d=dec(step);
+ row.innerHTML='<div class="sh"><span class="sn">'+label+'</span><span class="sv"><b></b> <small>'+(unit||'')+'</small></span></div><input type="range" min="'+min+'" max="'+max+'" step="'+step+'">';
+ const inp=row.querySelector('input'),vb=row.querySelector('b');
+ const o={row,inp,show(t){vb.textContent=t},set(v){P[key]=v;inp.value=v;vb.textContent=+(+v).toFixed(d)},off(b){row.classList.toggle('off',!!b)}};
+ inp.value=P[key];vb.textContent=+(+P[key]).toFixed(d);
+ inp.addEventListener('input',()=>{P[key]=+inp.value;vb.textContent=+(+inp.value).toFixed(d);if(cb)cb(P[key],o)});
+ body.appendChild(row);return o}
+function bt(body,label,fn,cls){const b=h('button','btn sm '+(cls||''),label);b.onclick=fn;body.appendChild(b);return b}
+function brow(body){const r=h('div','brow');body.appendChild(r);return r}
+function seg(body,P,key,opts,cb){
+ const w=h('div','seg');
+ const bs=opts.map(a=>{const b=h('button','btn sm',a[1]);b.onclick=()=>{o.set(a[0]);if(cb)cb(a[0])};w.appendChild(b);return[a[0],b]});
+ const o={set(v){P[key]=v;bs.forEach(q=>q[1].classList.toggle('act',q[0]===v))},off(b){w.classList.toggle('off',!!b)}};
+ o.set(P[key]);body.appendChild(w);return o}
+
+/* ---------- equations / cards DOM ---------- */
+let eqEls=[],cardEls=[],eqTab=-1;
+function updateUI(){
+ const inst=G.inst;if(!inst)return;
+ const eq=inst.eqs(),cd=inst.cards();
+ if(eqTab!==G.idx||eqEls.length!==eq.length){
+  const box=$('#eqs');box.innerHTML='';eqEls=eq.map(e=>{const r=h('div','eq','<div class="et"></div><span class="info" tabindex="0">ⓘ<span class="tip"></span></span>');r.querySelector('.tip').textContent=e.tip||'';box.appendChild(r);return r});}
+ if(eqTab!==G.idx||cardEls.length!==cd.length){
+  const box=$('#cards');box.innerHTML='';cardEls=cd.map(()=>{const r=h('div','card','<div class="k"></div><div class="n"><b></b><small></small></div>');box.appendChild(r);return r})}
+ eqTab=G.idx;
+ eq.forEach((e,i)=>{const r=eqEls[i];const t=r.firstChild;if(t._h!==e.h){t.innerHTML=e.h;t._h=e.h}r.classList.toggle('f',!!e.f);r.classList.toggle('on',!!e.on)});
+ cd.forEach((c,i)=>{const r=cardEls[i];r.children[0].textContent=c[0];const n=r.children[1];n.children[0].textContent=c[1];n.children[1].textContent=c[2]||''})}
+
+/* ---------- tab switching ---------- */
+function buildTabs(){const t=$('#tabs');t.innerHTML='';TABS.forEach((m,i)=>{const b=h('button','tab',m.name);b.onclick=()=>setTab(i);t.appendChild(b)})}
+function setTab(i){
+ G.idx=i;const m=TABS[i];G.inst=m.make();
+ [...$('#tabs').children].forEach((b,j)=>b.classList.toggle('act',j===i));
+ $('#stitle').textContent=m.title;$('#scap').textContent=m.cap;
+ const c=$('#controls');c.innerHTML='';G.inst.build(c);c.scrollTop=0;
+ sceneCv.classList.toggle('drag',!!G.inst.draggable);
+ const tb=$('#togs');tb.innerHTML='';
+ G.inst.toggles.forEach(a=>{const b=h('button','btn tog'+(G.inst.tg[a[0]]?' act':''),a[1]);b.onclick=()=>{G.inst.tg[a[0]]=!G.inst.tg[a[0]];b.classList.toggle('act',G.inst.tg[a[0]]);if(G.inst.onTog)G.inst.onTog(a[0])};tb.appendChild(b)});
+ G.inst.reset();eqTab=-1;updateUI()}
+
+/* ---------- main loop ---------- */
+let last=0,acc=0;
+function drawScene(){
+ const r=fit(sceneCv);X=r.c;X.fillStyle=C.card;X.fillRect(0,0,r.w,r.h);
+ const k=Math.min(r.w/900,r.h/540);G.k=k;G.ox=(r.w-900*k)/2;G.oy=(r.h-540*k)/2;
+ X.save();X.translate(G.ox,G.oy);X.scale(k,k);X.beginPath();X.rect(0,0,900,540);X.clip();X.lineJoin='miter';
+ G.inst.draw();X.restore();X.setLineDash([])}
+function drawGraph(){const r=fit(graphCv);X=r.c;X.fillStyle=C.card;X.fillRect(0,0,r.w,r.h);G.inst.graph(r.w,r.h);X.setLineDash([])}
+function loop(ts){
+ requestAnimationFrame(loop);
+ const raw=clamp((ts-last)/1000,0,0.05);last=ts;if(!G.inst)return;
+ const dt=G.play?raw*(G.slow?0.25:1):0;
+ G.inst.step(dt,raw);drawScene();drawGraph();
+ acc+=raw;if(acc>0.1){acc=0;updateUI()}}
+
+/* pointer → virtual scene coords */
+['down','move','up'].forEach(t=>{
+ sceneCv.addEventListener('pointer'+t,e=>{
+  if(!G.inst||!G.inst.ptr)return;
+  const r=sceneCv.getBoundingClientRect();
+  const x=(e.clientX-r.left-G.ox)/G.k,y=(e.clientY-r.top-G.oy)/G.k;
+  if(t==='down'){try{sceneCv.setPointerCapture(e.pointerId)}catch(_){}}
+  G.inst.ptr(t,x,y)});});
+sceneCv.addEventListener('pointercancel',()=>{if(G.inst&&G.inst.ptr)G.inst.ptr('up',0,0)});
+
+/* ---------- global UI wiring ---------- */
+function setPlay(b){G.play=b;$('#bplay').innerHTML=b?'❚❚ Pause':'▶ Play';$('#bplay').classList.toggle('pri',b)}
+$('#bplay').onclick=()=>setPlay(!G.play);
+$('#breset').onclick=()=>{if(G.inst){G.inst.reset();eqTab=-1;updateUI()}};
+$('#bslow').onclick=()=>{G.slow=!G.slow;$('#bslow').classList.toggle('act',G.slow)};
+function setTheme(t){G.theme=t;if(t==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');lsSet('l11_theme',t);readC();$('#moon').textContent=t==='dark'?'☀':'☾'}
+$('#moon').onclick=()=>setTheme(G.theme==='dark'?'light':'dark');
+function toggleFS(){
+ if(!document.fullscreenElement){try{const p=document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+ else{try{document.exitFullscreen()}catch(e){}}}
+$('#fs').onclick=toggleFS;
+document.addEventListener('fullscreenchange',()=>{$('#fs').innerHTML=document.fullscreenElement?'✕ Exit full screen':'⛶ Full screen'});
+$('#chip').onclick=e=>{e.stopPropagation();const l=$('#dlist');if(l.classList.toggle('open'))renderList()};
+document.addEventListener('click',e=>{if(!e.target.closest('#dlist'))$('#dlist').classList.remove('open')});
+addEventListener('keydown',e=>{
+ if(e.target&&e.target.matches&&e.target.matches('input[type=text],input[type=number],textarea'))return;
+ if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement.tagName==='BUTTON')document.activeElement.blur();setPlay(!G.play)}
+ else if(e.key==='f'||e.key==='F'){toggleFS()}});
+
+/* =====================================================================
+   TAB 1 · Induction Idea  (generator vs motor)
+   ===================================================================== */
+TABS.push({id:'t1',name:'1 · Induction Idea',title:'Induction Idea: motion + field → current',cap:'Lecture p. 2',
+disc:[['motion','Motion makes current','Moving a conductor across a magnetic field induces a current.'],
+ ['gm','Generator vs motor','Generator: motion → current. Motor: current → motion.'],
+ ['cut','Cut the lines, or nothing','Moving along the field lines induces no current.']],
+make(){
+ const P={mode:'gen',v:2,B:0.5,dir:'stop',I:3,cs:1,bd:1};
+ const fresh=()=>({ry:230,rx:450,vsm:0,needle:0,t:0,hist:[],drag:false,goff:0,pry:230,alongDir:1,alongT:0,ph:0,emf:0,cur:0,Fup:0,spd:0,used:{gen:1,mot:0}});
+ const S=fresh(),tg={fl:true,dots:true},ui={},PX=22;
+ function offs(){const g=P.mode==='gen';ui.v.off(!g);ui.B.off(false);ui.dir.off(!g);ui.I.off(g)}
+ return{tg,draggable:true,toggles:[['fl','Show field lines'],['dots','Show charge dots']],
+ build(root){
+  let g=grp(root,'Mode');
+  ui.mode=seg(g,P,'mode',[['gen','Generator (Faraday)'],['mot','Motor (Chapter 2 recap)']],v=>{S.hist=[];if(v==='gen')S.used.gen=1;else S.used.mot=1;offs();if(S.used.gen&&S.used.mot)D('gm')});
+  g=grp(root,'Generator');
+  ui.v=sl(g,P,'v','Rod speed v',0,5,0.1,'m/s');
+  ui.B=sl(g,P,'B','Field strength B',0.1,1,0.05,'T');
+  ui.dir=seg(g,P,'dir',[['up','Move up'],['down','Move down'],['along','Along the field'],['stop','Stop']]);
+  g.appendChild(h('div','note','Tip: you can also drag the rod up/down with the mouse.'));
+  g=grp(root,'Motor');
+  ui.I=sl(g,P,'I','Current I',0,5,0.1,'A');
+  const b=brow(g);
+  bt(b,'Reverse current',()=>{P.cs=-P.cs});
+  bt(b,'Swap poles',()=>{P.bd=-P.bd});
+  offs()},
+ reset(){Object.assign(S,fresh());S.used.gen=P.mode==='gen'?1:0;S.used.mot=P.mode==='mot'?1:0;ui.dir.set('stop')},
+ step(dt,raw){
+  const gen=P.mode==='gen';S.t+=dt;S.pry=S.ry;let vyc=0,hit=false;
+  S.Fup=-P.cs*P.bd*P.I*P.B*0.1;
+  if(gen){
+   if(!S.drag){
+    if(P.dir==='up')vyc=P.v;else if(P.dir==='down')vyc=-P.v;
+    else if(P.dir==='along'){S.rx+=S.alongDir*P.v*PX*dt;if(S.rx>510){S.rx=510;S.alongDir=-1}if(S.rx<390){S.rx=390;S.alongDir=1}}
+   }}
+  else vyc=S.Fup*6;
+  if(!S.drag){S.ry-=vyc*PX*dt;if(S.ry<150){S.ry=150;hit=vyc!==0}if(S.ry>310){S.ry=310;hit=vyc!==0}}
+  if(hit&&gen)ui.dir.set('stop');
+  let vm=S.drag?(S.pry-S.ry)/(PX*Math.max(raw,0.008)):(dt>0?(S.pry-S.ry)/(PX*dt):0);
+  if(!gen&&S.drag)vm=0;
+  S.vsm=lerp(S.vsm,vm,1-Math.exp(-raw*14));
+  S.spd=Math.hypot(S.vsm,gen&&P.dir==='along'&&dt>0?P.v:0);
+  S.emf=gen?S.vsm*P.B*P.bd:0;
+  S.cur=gen?(Math.abs(S.emf)>0.03?sgn(S.emf):0):(P.I>0.02?P.cs:0);
+  const sp=gen?30+Math.abs(S.emf)*45:30+P.I*35;
+  S.ph+=S.cur*sp*dt;
+  S.needle+=((gen?clamp(S.emf/5,-1,1):0)-S.needle)*(1-Math.exp(-raw*12));
+  if(dt>0){S.hist.push([S.t,gen?clamp(S.emf,-5,5):S.Fup]);while(S.hist.length&&S.hist[0][0]<S.t-8)S.hist.shift()}
+  if(gen&&Math.abs(S.emf)>0.08)D('motion');
+  if(gen&&P.dir==='along'&&dt>0){S.alongT+=dt;if(S.alongT>1)D('cut')}
+ },
+ ptr(t,x,y){
+  if(P.mode!=='gen')return;
+  if(t==='down'){if(Math.abs(x-S.rx)<100&&Math.abs(y-S.ry)<45){S.drag=true;S.goff=S.ry-y;ui.dir.set('stop')}}
+  else if(t==='move'&&S.drag){S.ry=clamp(y+S.goff,150,310)}
+  else if(t==='up')S.drag=false},
+ draw(){
+  const gen=P.mode==='gen',bd=P.bd,rx=S.rx,ry=S.ry;
+  rectI(290,14,320,38,C.card,C.blue,4);txt(gen?'Motion + B → I induced':'I + B → Force → Motion',450,33,19);
+  rectI(70,90,180,300,C.blue,C.ink,6);rectI(650,90,180,300,C.blue,C.ink,6);
+  lal(bd>0?'N':'S',160,240,100,'#fff');lal(bd>0?'S':'N',740,240,100,'#fff');
+  if(tg.fl){const n=Math.round(3+P.B*8);dash(true);for(let i=0;i<n;i++){const y=115+i*250/(n-1);line(252,y,648,y,C.blue,2.5)}dash(false);
+   for(let i=0;i<n;i++){const y=115+i*250/(n-1);for(const ax of[350,550]){X.beginPath();X.moveTo(ax+bd*9,y);X.lineTo(ax-bd*5,y-7);X.lineTo(ax-bd*5,y+7);X.closePath();X.fillStyle=C.blue;X.fill()}}
+   txt(bd>0?'B  →':'←  B',450,100,17,C.blue)}
+  const E1=[rx-35,ry+22],E2=[rx+35,ry-22],T1=[415,400],T2=[485,400];
+  const w1=quad(E1,[E1[0]-35,(E1[1]+400)/2+12],T1),w2=quad(E2,[E2[0]+35,(E2[1]+400)/2+12],T2);
+  polyline(w1,C.ink,5);polyline(w2,C.ink,5);
+  rectI(370,400,160,128,C.card,C.blue,5);
+  if(gen){dial(450,505,76,S.needle);txt('galvanometer',450,521,12,C.muted)}
+  else{
+   const lp=P.cs>0?440:460,sp2=P.cs>0?460:440;
+   line(415,401,415,465,C.ink,4);line(415,465,lp,465,C.ink,4);line(485,401,485,465,C.ink,4);line(485,465,sp2,465,C.ink,4);
+   line(lp,438,lp,492,C.ink,7);line(sp2,452,sp2,478,C.ink,7);
+   txt('+',lp+(P.cs>0?-14:14),430,18);txt('battery',450,515,12,C.muted)}
+  // rod (3-D-ish: blue shadow, ink, metal)
+  line(E1[0]+5,E1[1]+5,E2[0]+5,E2[1]+5,C.blue,17);line(E1[0],E1[1],E2[0],E2[1],C.ink,19);line(E1[0],E1[1],E2[0],E2[1],'#c3c8d4',11);
+  circ(E1[0],E1[1],9,'#c3c8d4',3);txt('metal rod',rx,ry-34,13,C.muted);
+  if(tg.dots&&S.cur!==0){const path=mkPath([E1].concat(w2,[T1],w1.slice().reverse()));dots(path,S.ph,18,C.orange,5)}
+  if(gen){
+   if(Math.abs(S.vsm)>0.15)arrow(rx,ry,rx,ry-S.vsm*14,C.blue,5,'v',rx+22,ry-S.vsm*14);
+   if(P.dir==='along'&&P.v>0)arrow(rx,ry+48,rx+S.alongDir*P.v*14,ry+48,C.blue,5,'v ∥ B',rx+S.alongDir*P.v*14,ry+68);
+   const cut=Math.abs(S.emf)>0.03;
+   txt(cut?'Cutting field lines → I induced':(P.dir==='along'?'Moving along the field lines → I = 0':'Rod at rest → I = 0'),180,448,15,cut?C.orange:C.muted);
+   txt('Drag the rod up / down',180,472,13,C.muted)}
+  else{
+   if(P.I>0.05)arrow(rx,ry,rx,ry-S.Fup/0.5*140,C.orange,7,'F',rx+22,ry-S.Fup/0.5*140);
+   txt('Current I in the rod + B → force F',180,448,15,C.muted);
+   txt(P.cs>0?'I: front → back':'I: back → front',180,472,13,C.muted)}
+ },
+ eqs(){const gen=P.mode==='gen',v=Math.abs(S.vsm),mv=gen&&Math.abs(S.emf)>0.03;
+  return[
+  {h:'Generator: moving conductor + B → induced current<br><small>emf ∝ v × B = <b>'+fv(v)+'</b> × '+P.B.toFixed(2)+' = <b>'+fv(v*P.B)+'</b></small>',on:mv,tip:'A conductor that cuts magnetic field lines gets an induced emf; the bigger the speed and the field, the bigger the emf.'},
+  {h:'Motor: I + B → Force on the conductor<br><small>F = B·I·L = '+P.B.toFixed(2)+' × '+P.I.toFixed(1)+' × 0.1 = <b>'+fv(Math.abs(S.Fup))+' N</b></small>',f:true,on:!gen,tip:'A current-carrying rod in a magnetic field feels a force (Chapter 2). Reverse I or the poles → the force reverses.'},
+  {h:'Induced I = 0 when the rod is at rest (no cutting of field lines)',on:gen&&Math.abs(S.vsm)<0.03&&P.dir!=='along',tip:'No relative motion across the field lines → no change → no induced current.'},
+  {h:'Induced I = 0 when the rod moves parallel to the field lines',on:gen&&P.dir==='along',tip:'Moving along the field lines does not cut them, so nothing is induced.'},
+  {h:'Reverse the motion → reverse the induced current',on:mv,tip:'Up gives one galvanometer deflection, down gives the opposite one.'}]},
+ cards(){const gen=P.mode==='gen';
+  return[['Mode',gen?'Generator':'Motor',''],['Rod speed',fv(S.spd),'m/s'],['B',P.B.toFixed(2),'T'],
+  ['Galvanometer',gen?(S.needle>0.04?'right ►':S.needle<-0.04?'◄ left':'zero'):'—',''],
+  ['Force direction',!gen?(P.I<0.05?'none':S.Fup>0?'up ▲':'down ▼'):'—','']]},
+ graph(w,hh){const gen=P.mode==='gen',L=76,R=20,T=34,B=44;const t1=Math.max(S.t,8),t0=t1-8,yr=gen?5:0.5;
+  const ax=axes(L,T,w-L-R,hh-T-B,t0,t1,-yr,yr,{xl:'time t (s)',yl:gen?'Galvanometer reading (divisions, + = right)':'Force on the rod F (N, + = up)',dx:0});
+  X.save();X.beginPath();X.rect(L,T,w-L-R,hh-T-B);X.clip();series(S.hist,ax,gen?C.blue:C.orange,3.5);X.restore()}
+ }}});
+
+/* =====================================================================
+   TAB 2 · Faraday & Lenz (magnet and coil)
+   ===================================================================== */
+TABS.push({id:'t2',name:'2 · Faraday & Lenz',title:'Faraday & Lenz: magnet and coil',cap:'Lecture p. 3–5, 14, 20–24',
+disc:[['still','No change, no current','Magnet held still inside the coil: maximum flux linked, but ΔΦ = 0 → emf = 0.'],
+ ['fast','Faster = bigger kick','Doubling the speed doubles ΔΦ/Δt and therefore the emf.'],
+ ['turns','More turns, more emf','emf ∝ N: more turns in the coil, bigger emf.'],
+ ['rep','Lenz: repulsion on entering','The near face becomes the same pole as the approaching magnet.'],
+ ['att','Lenz: attraction on leaving','The near face becomes the opposite pole to the leaving magnet.'],
+ ['rel',"It's relative motion",'Magnet and coil moving together at the same velocity → no emf.'],
+ ['core','Iron core boost','Soft iron concentrates the field lines → bigger deflection.'],
+ ['add','Relative speeds add','Opposite directions: the relative speeds add up; same direction: they subtract.']],
+make(){
+ const P={v:2,str:1,face:1,N:300,vc:0,R:25,mode:'hold',vert:false};
+ const fresh=()=>({d:-300,auto:1,t:0,hist:[],marks:[],needle:0,still:0,vrel:0,vm:0,vc:0,rateRef:0,emf:0,I:0,phi:0,incr:0,wasMov:false,gph:0,ph:0,lines:0,nearPole:'N',blocked:false});
+ const S=fresh(),tg={fl:true,core:false},ui={};
+ const PXM=30,SIG=110,K=0.05,PHI0=K*SIG/(PXM*Math.exp(-0.5));
+ let faceBtn=null,vertBtn=null;
+ return{tg,toggles:[['fl','Show field lines'],['core','Soft iron core']],
+ build(root){
+  let g=grp(root,'Magnet');
+  sl(g,P,'v','Magnet speed v',0,5,0.1,'m/s');
+  sl(g,P,'str','Magnet strength',1,3,0.1,'×');
+  faceBtn=bt(g,'Facing pole: N toward coil',()=>{P.face=-P.face;faceBtn.textContent='Facing pole: '+(P.face>0?'N':'S')+' toward coil'});
+  g=grp(root,'Coil');
+  sl(g,P,'N','Number of turns N',50,1000,10,'turns');
+  sl(g,P,'vc','Coil speed (+ → right)',-5,5,0.1,'m/s');
+  sl(g,P,'R','Resistance R',5,100,1,'Ω');
+  g=grp(root,'Motion');
+  seg(g,P,'mode',[['in','Push in'],['out','Pull out'],['hold','Hold still'],['auto','Auto (in-out loop)']],v=>{
+   if(v==='in'&&S.d>-60)S.d=-330;
+   if(v==='out'&&S.d<-150)S.d=-10;
+   if(v==='auto')S.auto=S.d>-30?-1:1;});
+  vertBtn=bt(g,'Vertical setup',()=>{P.vert=!P.vert;vertBtn.textContent=P.vert?'Horizontal setup':'Vertical setup';vertBtn.classList.toggle('act',P.vert);if(P.vert&&S.d>220)S.d=220});
+  g.appendChild(h('div','note','Positive coil speed moves the coil to the right (toward where the magnet is heading).'))},
+ reset(){Object.assign(S,fresh())},
+ step(dt,raw){
+  S.t+=dt;
+  const vmN=P.mode==='in'?P.v:P.mode==='out'?-P.v:P.mode==='auto'?S.auto*P.v:0;
+  const vrelN=vmN-P.vc,dOld=S.d;
+  S.d+=vrelN*PXM*dt;
+  const dmax=P.vert?220:260;let blk=false;
+  if(S.d>dmax){S.d=dmax;blk=true}if(S.d<-360){S.d=-360;blk=true}
+  if(P.mode==='auto'){if(blk)S.auto=-S.auto;else if(S.d>=-10&&S.auto>0)S.auto=-1;else if(S.d<=-340&&S.auto<0)S.auto=1}
+  S.blocked=blk&&dt>0;
+  S.vrel=dt>0?(S.d-dOld)/(PXM*dt):0;
+  S.vm=(dt>0&&!blk)?vmN:0;S.vc=(dt>0&&!blk)?P.vc:0;
+  S.gph+=(-S.vc)*PXM*dt;
+  const core=tg.core?3:1;
+  const g=Math.exp(-S.d*S.d/(2*SIG*SIG)),u=-S.d/SIG,hh=u*Math.exp(0.5-u*u/2);
+  const phiAbs=PHI0*P.str*core*g,rateAbs=K*P.str*core*hh*S.vrel;
+  S.phi=-P.face*phiAbs;S.rateRef=-P.face*rateAbs;S.emf=-P.N*S.rateRef;S.I=S.emf/P.R;
+  S.incr=Math.abs(rateAbs)>1e-4?sgn(rateAbs):0;
+  S.lines=Math.min(16,Math.round((3+3*P.str)*g*(tg.core?1.6:1)));
+  const fInd=-P.face*S.incr,leftN=fInd<0;
+  S.nearPole=S.d<0?(leftN?'N':'S'):(leftN?'S':'N');
+  S.ph+=sgn(S.emf)*(30+Math.min(Math.abs(S.I),3)*50)*dt;
+  S.needle+=(Math.tanh(S.I/1.5)-S.needle)*(1-Math.exp(-raw*12));
+  if(dt>0){S.hist.push([S.t,S.emf]);while(S.hist.length&&S.hist[0][0]<S.t-6.5)S.hist.shift();
+   while(S.marks.length&&S.marks[0]<S.t-6.5)S.marks.shift()}
+  if(Math.abs(S.vrel)>0.02)S.wasMov=true;else if(S.wasMov&&dt>0){S.wasMov=false;S.marks.push(S.t)}
+  // ---- discoveries
+  if(P.mode==='hold'&&Math.abs(S.d)<70&&Math.abs(P.vc)<0.01&&dt>0){S.still+=dt;if(S.still>0.8)D('still')}else S.still=0;
+  const act=Math.abs(S.emf)>0.3&&dt>0;
+  if(act){
+   if(Math.abs(S.vrel)>=4)D('fast');
+   if(P.N>=800)D('turns');
+   if(S.incr>0)D('rep');if(S.incr<0)D('att');
+   if(tg.core)D('core');
+   if(vmN*P.vc<0&&Math.abs(P.vc)>0.3&&Math.abs(vmN)>0.3)D('add')}
+  if(dt>0&&!blk&&vmN!==0&&Math.abs(P.vc)>0.3&&Math.abs(vmN-P.vc)<0.05)D('rel');
+ },
+ draw(){
+  const vert=P.vert,cxs=450,cys=vert?345:250,rot=vert?PI/2:0,sc=vert?0.68:1;
+  const loc=(x,y)=>{const c=Math.cos(rot),s=Math.sin(rot);return[cxs+x*c-y*s,cys+x*s+y*c]};
+  const LOC=fn=>{X.save();X.translate(cxs,cys);X.rotate(rot);fn();X.restore()};
+  const rad=64,n=clamp(Math.round(4+P.N/1000*14),5,18),sp=200/n,md=S.d*sc;
+  const act=Math.abs(S.emf)>0.05&&S.incr!==0,fInd=-P.face*S.incr;
+  const TL=-100+0.2*sp,TR=100+0.2*sp;
+  // tag strip
+  rectI(250,10,400,38,C.card,C.blue,4);
+  txt(act?(S.incr>0?'Repulsion (opposes approach)':'Attraction (opposes leaving)'):'No change in flux → no induced current',450,29,18,act?C.orange:C.muted);
+  // ground ticks (horizontal view)
+  if(!vert){line(0,506,900,506,C.ink,4);hatch(0,506,900,26,14);
+   const off=((S.gph%60)+60)%60;for(let x=-60;x<960;x+=60)line(x+off,490,x+off,506,C.ink,3);txt('ground (ticks show coil motion)',150,478,12,C.muted)}
+  // circuit wires
+  const wp=[loc(TL,rad),loc(TL,150),loc(TR,150),loc(TR,rad)];polyline(wp,C.ink,5);
+  const rP=loc(TL+(TR-TL)*0.3,150),gP=loc(TL+(TR-TL)*0.72,150);
+  if(S.I!==0&&Math.abs(S.emf)>0.05){const path=mkPath([loc(TR,rad),loc(TR,150),loc(TL,150),loc(TL,rad)]);dots(path,S.ph,14,C.orange,4.5)}
+  resBox(rP[0],rP[1],64,'R');
+  const vx=Math.abs(S.emf)<0.05?'Vx = Vy':(S.emf>0?'Vx < Vy':'Vx > Vy');
+  txt(vx,rP[0]+(vert?58:0),rP[1]+(vert?0:-26),14,Math.abs(S.emf)<0.05?C.muted:C.orange);
+  dial(gP[0],gP[1]+14,36,S.needle);txt('G',gP[0],gP[1]+30,12,C.muted);
+  // local frame: core, back turns, field lines, magnet, front turns
+  LOC(()=>{
+   if(tg.core){X.fillStyle='#d5d8df';X.fillRect(-104,-32,208,64);hatch(-104,-32,208,64,10,'#7d8391');strokeInk(3);X.strokeRect(-104,-32,208,64)}
+   for(let i=0;i<n;i++){const xi=-100+(i+0.5)*sp;line(xi+0.3*sp,-rad,xi+0.7*sp,rad,C.muted,2.5)}
+   if(tg.fl){const Lk=Math.round(2+P.str*2);dash(true);X.lineWidth=2;X.strokeStyle=C.blue;
+    for(let k=1;k<=Lk;k++){X.beginPath();X.ellipse(md,0,95+k*42,28+k*24,0,0,PI*2);X.stroke()}
+    dash(false);
+    for(let k=1;k<=Lk;k++){const b=28+k*24;for(const s of[-1,1]){const ax=md,ay=s*b,dx=P.face*s;X.beginPath();X.moveTo(ax+dx*9,ay);X.lineTo(ax-dx*5,ay-7);X.lineTo(ax-dx*5,ay+7);X.closePath();X.fillStyle=C.blue;X.fill()}}}
+   // magnet
+   const mx=md-85,my=-23;
+   X.fillStyle=C.blue;X.fillRect(mx+5,my+5,170,46);
+   const rightN=P.face>0;
+   X.fillStyle=rightN?'rgba(217,48,37,.28)':'rgba(31,79,216,.28)';X.fillRect(mx,my,85,46);
+   X.fillStyle=rightN?'rgba(31,79,216,.28)':'rgba(217,48,37,.28)';X.fillRect(mx+85,my,85,46);
+   X.lineWidth=3;X.strokeStyle=rightN?C.red:C.blue;X.strokeRect(mx+4,my+4,77,38);
+   X.strokeStyle=rightN?C.blue:C.red;X.strokeRect(mx+89,my+4,77,38);
+   strokeInk(4);X.strokeRect(mx,my,170,46);line(mx+85,my,mx+85,my+46,C.ink,3);
+   // front turns
+   for(let i=0;i<n;i++){const xi=-100+(i+0.5)*sp;line(xi-0.3*sp,rad,xi+0.3*sp,-rad,C.ink,5)}
+   for(let i=0;i<n&&act;i++){const xi=-100+(i+0.5)*sp,dir=S.emf>0?-1:1,ang=Math.atan2(dir*2*rad,dir*0.6*sp);
+    X.save();X.translate(xi,0);X.rotate(ang);X.beginPath();X.moveTo(9,0);X.lineTo(-6,-7);X.lineTo(-6,7);X.closePath();X.fillStyle=C.orange;X.fill();strokeInk(2);X.stroke();X.restore()}
+   // field lines threading the coil (flux linked)
+   const m=S.lines;
+   for(let j=0;j<m;j++){const y=m===1?0:-rad+10+j*(2*rad-20)/(m-1),dr=P.face;
+    line(-20,y,20,y,C.orange,3);X.beginPath();X.moveTo(dr*26,y);X.lineTo(dr*14,y-5);X.lineTo(dr*14,y+5);X.closePath();X.fillStyle=C.orange;X.fill()}
+  });
+  // letters on the magnet
+  const mL=loc(md-42,0),mR=loc(md+42,0);
+  lal(P.face>0?'S':'N',mL[0],mL[1],30,C.ink);lal(P.face>0?'N':'S',mR[0],mR[1],30,C.ink);
+  // terminal labels
+  const tx=loc(TL-18,rad+22),ty=loc(TR+18,rad+22);
+  if(vert){txt('A'+(act?' = '+(fInd<0?'N':'S'):''),tx[0],tx[1],17,act?C.orange:C.ink);txt('B'+(act?' = '+(fInd<0?'S':'N'):''),ty[0],ty[1],17,act?C.orange:C.ink)}
+  else{txt('x',tx[0],tx[1],17);txt('y',ty[0],ty[1],17)}
+  // near-face induced pole
+  if(act&&!vert){const side=S.d<0?-1:1,p=loc(side*100,-rad-28);lalo(S.nearPole,p[0],p[1],34,C.orange);txt('induced pole',p[0],p[1]-28,12,C.muted)}
+  // velocity arrows
+  if(!vert){
+   if(Math.abs(S.vm)>0.05)arrow(cxs+md,150,cxs+md+S.vm*12,150,C.blue,5,'v magnet',cxs+md+S.vm*12,128);
+   if(Math.abs(S.vc)>0.05)arrow(cxs,175,cxs+S.vc*12,175,C.blue,5,'v coil',cxs+S.vc*12,198)}
+  txt('Field lines linked with coil: '+S.lines,vert?640:450,vert?470:452,15,S.lines>0?C.orange:C.muted)
+ },
+ eqs(){const vr=S.vm-S.vc;
+  return[
+  {h:'v<sub>rel</sub> = v<sub>magnet</sub> − v<sub>coil</sub> = '+fv(S.vm)+' − ('+fv(S.vc)+') = <b>'+fv(vr)+' m/s</b>',tip:'Only the relative motion between magnet and coil changes the flux. Same velocity → v_rel = 0.',on:Math.abs(vr)>0.01},
+  {h:'ΔΦ/Δt ∝ v<sub>rel</sub> × strength = '+fv(vr)+' × '+P.str.toFixed(1)+' → <b>'+fv(S.rateRef)+' Wb/s</b>',tip:'Instantaneous rate of change of the flux linked. The reference normal points toward the magnet, so an approaching N pole counts as negative flux.',on:Math.abs(S.rateRef)>1e-4},
+  {h:'emf = −N·ΔΦ/Δt = −'+P.N+' × ('+fv(S.rateRef)+') = <b>'+fv(S.emf)+' V</b>',tip:'Faraday + Lenz: the induced emf is proportional to N and to the rate of change of flux; the minus sign gives Lenz\'s opposition.',on:Math.abs(S.emf)>0.05},
+  {h:'I = emf / R = '+fv(S.emf)+' / '+P.R+' = <b>'+fv(S.I)+' A</b>',tip:'Ohm\'s law for the closed circuit: the induced current is emf divided by the resistance.',on:Math.abs(S.emf)>0.05},
+  {h:Math.abs(S.emf)>0.05?'Induced pole at near face = '+(S.incr>0?'same as approaching pole':'opposite pole')+' → <b>'+S.nearPole+'</b>':'Induced pole at near face = same as approaching pole (in) / opposite pole (out)',f:true,tip:'Lenz: entering → the coil repels (same pole); leaving → the coil attracts (opposite pole). The coil always opposes the change.',on:Math.abs(S.emf)>0.05}]},
+ cards(){return[['Φ linked',fv(S.phi),'Wb'],['ΔΦ/Δt',fv(S.rateRef),'Wb/s'],['emf',fv(S.emf),'V'],['I',fv(S.I*1000),'mA'],
+  ['Galvanometer',S.needle>0.04?'right ►':S.needle<-0.04?'◄ left':'zero','']]},
+ graph(w,hh){const L=76,R=20,T=34,B=44;const t1=Math.max(S.t,6),t0=t1-6;let m=1;S.hist.forEach(p=>{m=Math.max(m,Math.abs(p[1]))});
+  const yr=nice(m*1.1);
+  const ax=axes(L,T,w-L-R,hh-T-B,t0,t1,-yr,yr,{xl:'time t (s)',yl:'emf (V): + pushing in, − pulling out',dx:0});
+  X.save();X.beginPath();X.rect(L-8,T-8,w-L-R+16,hh-T-B+16);X.clip();series(S.hist,ax,C.blue,3.5);
+  S.marks.forEach(mk=>circ(ax.X(mk),ax.Y(0),6,C.orange,3));X.restore();
+  circ(w-250,T-14,5,C.orange,2);txt('magnet stops',w-240,T-14,13,C.muted,'left')}
+ }}});
+
+/* =====================================================================
+   TAB 3 · Changing the Flux (B, A, θ) + linking rules
+   ===================================================================== */
+TABS.push({id:'t3',name:'3 · Changing the Flux',title:'Changing the Flux: B, A and θ',cap:'Lecture p. 6, 9–19',
+disc:[['par','Uniform field, parallel motion','A coil moving with its plane parallel to B: Φ = 0 all the time → emf = 0.'],
+ ['same','Same field, no change','B₁ = B₂ with nothing else changing → ΔΦ = 0 → emf = 0.'],
+ ['charge','Charge ignores time','Q = NΔΦ/R does not depend on Δt: a slower change gives a smaller current but the same charge.'],
+ ['half','Halve the time, double the emf','emf ∝ 1/Δt: a quicker change gives a bigger emf.'],
+ ['stretch','Stretch the loop','Changing the area alone induces an emf.'],
+ ['parrise','Parallel loop, rising B','Plane parallel to B: Φ = BA·sin0° = 0 all the time, even while B rises → emf = 0.'],
+ ['turn','Turn to change','Rotating the coil from perpendicular (90°) to parallel (0°) gives ΔΦ = −BA.']],
+make(){
+ const P={mode:'B',phiMode:false,B1:1,B2:4,N:50,A1:200,A2:400,th1:90,th2:0,dt:1,R:20,Phi1:0,Phi2:0.55};
+ const fresh=()=>({clock:null,running:false,p:0,ph:0,runs:[],act:false,npass:0,note:''});
+ const S=fresh(),tg={arr:true,el:true},ui={};
+ let noteEl=null,phiBtn=null;
+ function calc(){
+  let b1=P.B1,b2=P.B1,a1=P.A1*1e-4,a2=a1,t1=P.th1*PI/180,t2=t1,phi1,phi2,cause;
+  if(P.phiMode){phi1=P.Phi1;phi2=P.Phi2;cause='Φ typed directly (Φ mode)'}
+  else{
+   if(P.mode==='B')b2=P.B2;else if(P.mode==='A')a2=P.A2*1e-4;else if(P.mode==='T')t2=P.th2*PI/180;else{t1=0;t2=0}
+   phi1=b1*a1*Math.sin(t1);phi2=b2*a2*Math.sin(t2);
+   if(P.mode==='B')cause='caused by ΔB·A = '+fv((b2-b1)*a1*Math.sin(t1),4)+' Wb';
+   else if(P.mode==='A')cause='caused by B·ΔA = '+fv(b1*(a2-a1)*Math.sin(t1),4)+' Wb';
+   else if(P.mode==='T')cause='caused by BA·Δ(sinθ) = '+fv(b1*a1*(Math.sin(t2)-Math.sin(t1)),4)+' Wb';
+   else cause='plane ∥ B → sinθ = 0 → Φ = 0 all the time';
+  }
+  const dphi=phi2-phi1,emf=-P.N*dphi/P.dt,I=emf/P.R,Q=P.N*dphi/P.R;
+  return{b1,b2,a1,a2,t1,t2,phi1,phi2,dphi,emf,I,Q:Math.abs(Q),n:Math.abs(Q)/E_CH,cause}}
+ function stateAt(p,c){
+  if(P.phiMode){const ph=lerp(c.phi1,c.phi2,p);return{B:ph*10,A:500,th:PI/2,phi:ph}}
+  const s=lerp(Math.sin(c.t1),Math.sin(c.t2),p);
+  return{B:lerp(c.b1,c.b2,p),A:lerp(c.a1,c.a2,p)*1e4,th:Math.asin(clamp(s,0,1)),phi:lerp(c.phi1,c.phi2,p)}}
+ function offs(){const m=P.mode,pm=P.phiMode,pp=m==='P';
+  ui.B1.off(pm||pp);ui.B2.off(pm||m!=='B');ui.A1.off(pm||pp);ui.A2.off(pm||m!=='A');ui.th1.off(pm||pp);ui.th2.off(pm||m!=='T');
+  ui.Phi1.off(!pm);ui.Phi2.off(!pm)}
+ function syncAll(){['B1','B2','N','A1','A2','th1','th2','dt','R','Phi1','Phi2'].forEach(k=>ui[k].set(P[k]));ui.mode.set(P.mode);phiBtn.classList.toggle('act',P.phiMode);offs()}
+ function run(){S.clock=-0.3*P.dt;S.running=true;S.p=0;S.npass=0}
+ function preset(o,note){Object.assign(P,o);syncAll();S.note=note;noteEl.textContent=note;run()}
+ function onDone(){
+  const c=calc();S.runs.push({Q:c.Q,dt:P.dt});
+  if(!P.phiMode){
+   if(P.mode==='P')D('par');
+   if(P.mode==='B'&&P.B1===P.B2&&P.th1>0)D('same');
+   if(P.mode==='A'&&P.A1!==P.A2)D('stretch');
+   if(P.mode==='B'&&P.th1===0&&P.B1!==P.B2)D('parrise');
+   if(P.mode==='T'&&P.th1===90&&P.th2===0&&P.B1*P.A1>0)D('turn')}
+  if(P.dt<=0.3&&Math.abs(c.emf)>0)D('half');
+  const last=S.runs[S.runs.length-1];
+  for(let i=0;i<S.runs.length-1;i++){const r=S.runs[i];
+   if(r.Q>0&&Math.abs(r.Q-last.Q)/r.Q<0.01&&Math.max(r.dt,last.dt)/Math.min(r.dt,last.dt)>1.2)D('charge')}}
+ return{tg,toggles:[['arr','Show field arrows'],['el','Show electrons flow']],
+ build(root){
+  let g=grp(root,'What changes');
+  ui.mode=seg(g,P,'mode',[['B','Change B'],['A','Change A'],['T','Change θ'],['P','Move parallel']],()=>offs());
+  phiBtn=bt(g,'Φ mode (type Φ directly)',()=>{P.phiMode=!P.phiMode;phiBtn.classList.toggle('act',P.phiMode);offs()});
+  g=grp(root,'Field');
+  ui.B1=sl(g,P,'B1','B₁',0,10,0.0025,'T');ui.B2=sl(g,P,'B2','B₂',0,10,0.0025,'T');
+  ui.Phi1=sl(g,P,'Phi1','Φ₁ (Φ mode)',0,1,0.005,'Wb');ui.Phi2=sl(g,P,'Phi2','Φ₂ (Φ mode)',0,1,0.005,'Wb');
+  g=grp(root,'Coil');
+  ui.N=sl(g,P,'N','Number of turns N',1,500,1,'turns');
+  ui.A1=sl(g,P,'A1','A₁',1,2000,1,'cm²');ui.A2=sl(g,P,'A2','A₂',1,2000,1,'cm²');
+  ui.th1=sl(g,P,'th1','θ₁ (B ↔ coil plane)',0,90,1,'°');ui.th2=sl(g,P,'th2','θ₂',0,90,1,'°');
+  g=grp(root,'Time & circuit');
+  ui.dt=sl(g,P,'dt','Time interval Δt',0.1,5,0.05,'s');ui.R=sl(g,P,'R','Resistance R',1,100,1,'Ω');
+  g=grp(root,'Run');
+  const b0=brow(g);bt(b0,'▶ Run change',run,'pri');
+  g=grp(root,'Worked examples');
+  noteEl=h('div','note','Pick an example – it loads the lecture numbers and runs.');
+  const b=brow(g);
+  bt(b,'Ex1 · Φ 0→0.55',()=>preset({mode:'B',phiMode:true,N:50,Phi1:0,Phi2:0.55,dt:0.75},'Ex1: N = 50, Φ: 0 → 0.55 Wb in 0.75 s → |emf| = 50 × 0.55 / 0.75 = 36.67 V.'));
+  bt(b,'Ex3 · find ΔB',()=>preset({mode:'B',phiMode:false,N:80,A1:2000,B1:0,B2:0.0625,th1:90,dt:0.5},'Ex3: emf = N·ΔB·A/Δt → ΔB = emf·Δt/(N·A) = 2 × 0.5 / (80 × 0.2) = 0.0625 T.'));
+  bt(b,'Ex4 · B 2→10 T',()=>preset({mode:'B',phiMode:false,N:30,A1:4,B1:2,B2:10,th1:90,dt:0.55,R:30},'Ex4: N = 30, A = 4 cm², B: 2 → 10 T in 0.55 s, R = 30 Ω → emf ≈ 0.17 V; then I, Q = NΔΦ/R and n = Q/e.'));
+  bt(b,'Flexible loop',()=>preset({mode:'A',phiMode:false,N:1,B1:0.2,A1:314,A2:50,th1:90,dt:0.5},'Flexible loop: r = 0.1 m (A ≈ 314 cm²) stretched/changed to 5×10⁻³ m² (50 cm²) in B = 0.2 T, Δt = 0.5 s.'));
+  bt(b,'Constant field',()=>preset({mode:'B',phiMode:false,N:50,B1:2,B2:2,A1:200,th1:90,dt:1},'Uniform constant field: B₁ = B₂ → ΔΦ = 0 → emf = 0.'));
+  g.appendChild(noteEl);
+  offs()},
+ reset(){Object.assign(S,fresh())},
+ step(dt,raw){
+  if(S.running){S.clock+=dt;S.p=clamp(S.clock/P.dt,0,1);
+   if(S.clock>=1.5*P.dt){S.running=false;S.p=1;S.clock=1.5*P.dt;onDone()}}
+  const c=calc();
+  S.act=S.running&&S.clock>0&&S.clock<P.dt&&Math.abs(c.emf)>1e-12;
+  if(S.act)S.ph+=-sgn(c.emf)*(40+160*Math.tanh(Math.abs(c.emf)/10))*dt;
+  S.npass=c.n*S.p;S.c=c},
+ draw(){
+  const c=S.c||calc(),st=stateAt(S.p,c);
+  const names={B:'Change B',A:'Change A',T:'Change θ',P:'Move parallel'};
+  rectI(40,12,520,40,C.card,C.blue,4);
+  txt((P.phiMode?'Φ mode':names[P.mode])+'   ·   Δt = '+P.dt+' s   ·   '+(S.running?(S.clock<0?'get ready…':S.clock<P.dt?'changing…':'holding'):(S.p>=1?'holding (done)':'state 1 — press Run')),300,32,16);
+  // field region
+  X.setLineDash([12,8]);X.strokeStyle=C.blue;X.lineWidth=3;X.strokeRect(40,70,520,400);X.setLineDash([]);
+  if(tg.arr){const ncr=Math.round(st.B*3.5);
+   if(ncr>0){const cols=Math.ceil(Math.sqrt(ncr*1.4)),rows=Math.ceil(ncr/cols),gx=520/(cols+1),gy=400/(rows+1);let k=0;
+    for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){if(k++>=ncr)break;const x=40+gx*(q+1),y=70+gy*(r+1);line(x-7,y-7,x+7,y+7,C.blue,2.5);line(x-7,y+7,x+7,y-7,C.blue,2.5)}}
+   txt('B = '+st.B.toFixed(2)+' T  (⊗ into the page)',300,484,15,C.blue)}
+  // coil
+  let sz=40+190*Math.sqrt(clamp(st.A,1,2000)/2000);
+  if(P.mode==='P'&&!P.phiMode)sz*=1-0.3*S.p;
+  const sinT=Math.sin(st.th),cosT=Math.cos(st.th),wS=Math.max(sinT*sz*0.9,7),cx=300,cy=270;
+  const hl=sz*(1+0.14*cosT),hr=sz*(1-0.14*cosT),cr=cx+wS/2;
+  const poly=(dx,dy)=>{X.beginPath();X.moveTo(cx-wS/2+dx,cy-hl/2+dy);X.lineTo(cx+wS/2+dx,cy-hr/2+dy);X.lineTo(cx+wS/2+dx,cy+hr/2+dy);X.lineTo(cx-wS/2+dx,cy+hl/2+dy);X.closePath()};
+  poly(6,6);X.strokeStyle=C.blue;X.lineWidth=5;X.stroke();
+  const nT=Math.min(5,Math.ceil(P.N/100));
+  for(let i=nT-1;i>0;i--){poly(-i*4,0);X.strokeStyle=C.muted;X.lineWidth=2.5;X.stroke()}
+  poly(0,0);X.fillStyle='rgba(31,79,216,.2)';X.fill();strokeInk(5);X.stroke();
+  txt('A = '+st.A.toFixed(0)+' cm²',cx,cy+sz/2+26,15);txt('N = '+P.N+' turns',cx,cy+sz/2+46,14,C.muted);
+  // circuit
+  const circuit=[[cr,cy-16],[640,cy-16],[640,110],[850,110],[850,430],[640,430],[640,cy+16],[cr,cy+16],[cr,cy-16]];
+  polyline(circuit,C.ink,5);
+  if(tg.el&&S.act)dots(mkPath(circuit),S.ph,24,C.blue,4.5);
+  resBox(745,110,100,'R = '+P.R+' Ω');
+  circ(850,270,30,C.card,4);txt('A',850,285,14,C.muted);
+  const nd=S.act?clamp(Math.tanh(Math.abs(c.I))*sgn(c.I)*(S.act?1:0),-1,1):0,ang=-PI/2+nd*0.9;
+  line(850,270,850+Math.cos(ang)*24,270+Math.sin(ang)*24,C.orange,4);circ(850,270,4,C.ink,0);
+  txt('I = '+(S.act?fv(c.I):'0.00')+' A',790,270,15,S.act?C.orange:C.muted);
+  rectI(620,452,260,64,C.card,C.blue,5);txt('electrons passed through the circuit',750,468,12,C.muted);
+  lal(S.npass>0?sci(S.npass):'0',750,495,26,C.blue);
+  // top-view inset
+  rectI(430,82,124,128,C.card,C.blue,4);txt('top view',492,95,12,C.muted);
+  const bx=492,by=150-(P.mode==='P'&&!P.phiMode?22*S.p:0),sT=Math.sin(st.th),cT=Math.cos(st.th);
+  arrow(bx+30,200,bx+30,112,C.blue,3,'B',bx+46,118);
+  line(bx-34*sT,by+34*cT,bx+34*sT,by-34*cT,C.ink,7);
+  X.beginPath();X.arc(bx,by,24,-PI/2,st.th-PI/2,false);X.strokeStyle=C.orange;X.lineWidth=3;X.stroke();
+  txt('θ = '+Math.round(st.th*180/PI)+'°',bx-26,196,13,C.orange);
+  txt('coil',bx-40,by,11,C.muted,'right')},
+ eqs(){const c=S.c||calc(),d=3;
+  const e1=P.phiMode?'Φ₁ = '+fv(c.phi1,d)+' Wb  ,  Φ₂ = '+fv(c.phi2,d)+' Wb <small>(typed)</small>':
+   'Φ₁ = B₁A₁sinθ₁ = '+fv(c.b1,3)+' × '+fv(c.a1,4)+' × sin'+Math.round(c.t1*180/PI)+'° = <b>'+fv(c.phi1,d)+'</b> Wb<br>Φ₂ = B₂A₂sinθ₂ = '+fv(c.b2,3)+' × '+fv(c.a2,4)+' × sin'+Math.round(c.t2*180/PI)+'° = <b>'+fv(c.phi2,d)+'</b> Wb';
+  return[
+  {h:e1,tip:'Flux through the coil: field × area × sin of the angle between B and the coil PLANE. θ = 90° → plane ⟂ B → Φ = BA (max); θ = 0 → plane ∥ B → Φ = 0.',on:S.running},
+  {h:'ΔΦ = Φ₂ − Φ₁ = <b>'+fv(c.dphi,d)+'</b> Wb<br><small>'+c.cause+'</small>',tip:'The change of flux comes from a change in B, in A or in the angle (through sinθ).',on:S.running},
+  {h:'emf = −N·ΔΦ/Δt = −'+P.N+' × '+fv(c.dphi,d)+' / '+P.dt+' = <b>'+fv(c.emf)+' V</b>',tip:'Faraday + Lenz. Halve Δt → double the emf. For a rotation this is the AVERAGE emf over Δt.',on:S.act},
+  {h:'I = emf / R = '+fv(c.emf)+' / '+P.R+' = <b>'+fv(c.I,3)+' A</b>',tip:'Ohm\'s law in the closed circuit.',on:S.act},
+  {h:'Q = N·ΔΦ/R = <b>'+fv(c.Q,d)+' C</b> ,  n = Q/e = <b>'+(c.n>0?sci(c.n):'0')+'</b><br><small>independent of Δt (e = 1.6×10⁻¹⁹ C)</small>',tip:'Q = I·Δt = NΔΦ/R: the time cancels out. n is the number of electrons that passed.',on:S.running}]},
+ cards(){const c=S.c||calc();return[['ΔΦ',fv(c.dphi,2),'Wb'],['emf',fv(c.emf),'V'],['I',fv(c.I,3),'A'],['Q',fv(c.Q,2),'C'],['n',c.n>0?sci(c.n):'0','electrons']]},
+ graph(w,hh){
+  const c=S.c||calc(),L=84,R=24,T1=26,gap=26,H=Math.floor((hh-T1-gap-46)/2),dt=P.dt,x0=-0.3*dt,x1=1.5*dt;
+  const lo0=Math.min(c.phi1,c.phi2,0),hi0=Math.max(c.phi1,c.phi2,0);let lo=lo0,hi=hi0;if(hi-lo<1e-12){lo=-0.1;hi=0.1}else{const pd=(hi-lo)*0.15;if(lo0<0)lo-=pd;hi+=pd}
+  const ax1=axes(L,T1,w-L-R,H,x0,x1,lo,hi,{nolabx:true,yl:'Φ (Wb)',ny:3,nx:6});
+  const em=nice(Math.max(Math.abs(c.emf)*1.25,1e-9)),emR=Math.abs(c.emf)<1e-12?1:em;
+  const T2=T1+H+gap,ax2=axes(L,T2,w-L-R,H,x0,x1,-emR,emR,{yl:'emf (V)',xl:'time t (s)',fx:t=>t.toFixed(2),ny:2,nx:6});
+  const ph=[[x0,c.phi1],[0,c.phi1],[dt,c.phi2],[x1,c.phi2]],em2=[[x0,0],[0,0],[0,c.emf],[dt,c.emf],[dt,0],[x1,0]];
+  [[ax1,ph,T1],[ax2,em2,T2]].forEach(a=>{
+   dash(true);series(a[1],a[0],C.muted,2.5);dash(false);
+   if(S.clock!==null){X.save();X.beginPath();X.rect(L,a[2]-4,clamp(a[0].X(S.clock)-L,0,w),H+8);X.clip();series(a[1],a[0],C.blue,4);X.restore();
+    line(a[0].X(S.clock),a[2],a[0].X(S.clock),a[2]+H,C.ink,2)}
+   dash(true);line(a[0].X(0),a[2],a[0].X(0),a[2]+H,C.orange,2.5);line(a[0].X(dt),a[2],a[0].X(dt),a[2]+H,C.orange,2.5);dash(false)});
+  txt('start',ax1.X(0),T1-9,12,C.orange);txt('end of Δt',ax1.X(dt),T1-9,12,C.orange)}
+ }}});
+
+/* =====================================================================
+   TAB 4 · Flux–Time Graph  (read Φ–t → draw emf–t)
+   ===================================================================== */
+TABS.push({id:'t4',name:'4 · Flux–Time Graph',title:'Flux–Time Graph: read Φ–t, draw emf–t',cap:'Lecture p. 7–8',
+disc:[['flat','Flat line, no emf','A horizontal part of the Φ–t graph gives emf = 0.'],
+ ['slope','Slope is the emf','emf = −N × (slope of the Φ–t graph).'],
+ ['upm','Up gives minus','Rising flux gives a negative emf; falling flux gives a positive emf.'],
+ ['steep','Steeper = taller step','A steeper Φ–t segment gives a bigger emf step.']],
+make(){
+ const P={N:500,nseg:3,maxPhi:30,T:0.4,spd:0.15};
+ let pts=[[0,0],[0.1,30],[0.2,30],[0.4,0]],Told=0.4;
+ const fresh=()=>({cur:0,maxCur:0,hold:0,sr:false,sf:false,drag:-1,old:null,seg:0,kind:'flat',needle:0});
+ const S=fresh(),tg={tri:true,vals:true},ui={};
+ const GX=360,GY=56,GW=500,GH=220;
+ const top=()=>P.maxPhi*1.15;
+ const phiSnap=()=>P.maxPhi>=10?5:(P.maxPhi>=4?1:0.5);
+ const nseg=()=>pts.length-1;
+ const slopeOf=i=>(pts[i+1][1]-pts[i][1])*1e-3/(pts[i+1][0]-pts[i][0]);
+ const kindOf=i=>{const d=pts[i+1][1]-pts[i][1];return Math.abs(d)<1e-9?'flat':d>0?'rising':'falling'};
+ const emfOf=i=>-P.N*slopeOf(i);
+ function segAt(t){for(let i=0;i<nseg();i++)if(t<pts[i+1][0])return i;return nseg()-1}
+ function interp(t){const i=segAt(t),a=pts[i],b=pts[i+1];return lerp(a[1],b[1],clamp((t-a[0])/(b[0]-a[0]),0,1))}
+ function resample(n){const np=[];for(let i=0;i<=n;i++){const t=i*P.T/n;np.push([t,Math.round(interp(Math.min(t,P.T-1e-9)))])}np[n][1]=Math.round(pts[pts.length-1][1]);pts=np}
+ function syncUI(){ui.N.set(P.N);ui.nseg.set(P.nseg);ui.maxPhi.set(P.maxPhi);ui.T.set(P.T);Told=P.T}
+ function restart(){S.cur=0;S.maxCur=0;S.hold=0}
+ const pp=i=>[GX+pts[i][0]/P.T*GW,GY+GH-pts[i][1]/top()*GH];
+ function emfMax(){let m=1;for(let i=0;i<nseg();i++)m=Math.max(m,Math.abs(emfOf(i)));return nice(m*1.2)}
+ /* Φ–t plot (full = editable scene version) */
+ function phiPlot(x,y,w,hh,full){
+  const ax=axes(x,y,w,hh,0,P.T,0,top(),{nolabx:!full,yl:'Φ (×10⁻³ Wb)',ny:4,nx:Math.min(8,Math.max(2,Math.round(P.T/0.05))),dx:2});
+  if(full&&tg.vals){X.save();X.beginPath();X.rect(x,y,w,hh);X.clip();
+   for(let t=0.05;t<P.T-1e-9;t+=0.05)line(ax.X(t),y,ax.X(t),y+hh,C.grid,1);
+   for(let v=phiSnap();v<top();v+=phiSnap())line(x,ax.Y(v),x+w,ax.Y(v),C.grid,1);X.restore()}
+  const m=pts.map(p=>[ax.X(p[0]),ax.Y(p[1])]);
+  if(full&&tg.tri){dash(true);for(let i=0;i<nseg();i++){if(kindOf(i)==='flat')continue;
+    X.beginPath();X.moveTo(m[i][0],m[i][1]);X.lineTo(m[i+1][0],m[i][1]);X.lineTo(m[i+1][0],m[i+1][1]);X.strokeStyle=C.blue;X.lineWidth=2;X.stroke()}dash(false);
+   for(let i=0;i<nseg();i++){if(kindOf(i)==='flat')continue;
+    txt('Δt = '+(pts[i+1][0]-pts[i][0]).toFixed(2),(m[i][0]+m[i+1][0])/2,m[i][1]+(m[i+1][1]<m[i][1]?-10:12),12,C.blue);
+    txt('ΔΦ = '+(pts[i+1][1]-pts[i][1]),m[i+1][0]+6,(m[i][1]+m[i+1][1])/2,12,C.blue,'left')}}
+  polyline(m,C.ink,4);
+  const si=S.seg;polyline([m[si],m[si+1]],C.orange,7);
+  const cx=ax.X(S.cur);line(cx,y,cx,y+hh,C.orange,3);
+  if(full){
+   m.forEach((q,i)=>{X.fillStyle=C.ink;X.fillRect(q[0]-5,q[1]-5,14,14);X.fillStyle=C.blue;X.fillRect(q[0]-7,q[1]-7,14,14);strokeInk(3);X.strokeRect(q[0]-7,q[1]-7,14,14);
+    if(tg.vals)txt('('+pts[i][0].toFixed(2)+', '+(+pts[i][1].toFixed(1))+')',q[0],q[1]-18,11,C.muted)});
+   const lab=S.kind;rectI(clamp(cx-34,x,x+w-68),y+6,68,24,C.card,null);txt(lab,clamp(cx,x+34,x+w-34),y+19,14,C.orange)}
+  return ax}
+ /* emf–t step plot, built live as the cursor sweeps */
+ function stepPlot(x,y,w,hh,full){
+  const eR=emfMax(),ax=axes(x,y,w,hh,0,P.T,-eR,eR,{xl:'time t (s)',yl:'emf (V)',fx:t=>t.toFixed(2),ny:4,nx:Math.min(8,Math.max(2,Math.round(P.T/0.05)))});
+  const b=[[0,0]];
+  for(let i=0;i<nseg();i++){const t1=pts[i][0],t2=pts[i+1][0];if(S.maxCur<=t1)break;const te=Math.min(t2,S.maxCur),e=emfOf(i);b.push([t1,e],[te,e])}
+  series(b,ax,C.blue,4);
+  const i=S.seg,t1=pts[i][0];if(S.cur>t1)polyline([[ax.X(t1),ax.Y(emfOf(i))],[ax.X(S.cur),ax.Y(emfOf(i))]],C.orange,6);
+  for(let k=0;k<nseg();k++){if(S.maxCur>=pts[k+1][0]-1e-9&&kindOf(k)!=='flat'||(S.maxCur>=pts[k+1][0]-1e-9&&full)){const e=emfOf(k);txt(fv(e)+' V',ax.X((pts[k][0]+pts[k+1][0])/2),ax.Y(e)+(e>=0?-12:14),13,C.blue)}}
+  const cx=ax.X(S.cur);line(cx,y,cx,y+hh,C.orange,3);return ax}
+ return{tg,draggable:true,toggles:[['tri','Show slope triangles'],['vals','Show grid values']],
+ build(root){
+  let g=grp(root,'Coil');
+  ui.N=sl(g,P,'N','Number of turns N',1,1000,1,'turns');
+  g=grp(root,'Graph');
+  ui.nseg=sl(g,P,'nseg','Number of segments',2,6,1,'',v=>{resample(v);restart()});
+  ui.maxPhi=sl(g,P,'maxPhi','Max Φ',1,50,1,'×10⁻³ Wb',v=>{pts.forEach(p=>{p[1]=Math.min(p[1],v)})});
+  ui.T=sl(g,P,'T','Total time',0.2,2,0.05,'s',v=>{const f=v/Told;pts.forEach(p=>{p[0]*=f});pts[pts.length-1][0]=v;Told=v;restart()});
+  const b=brow(g);
+  bt(b,'Lecture example',()=>{P.N=500;P.nseg=3;P.maxPhi=30;P.T=0.4;pts=[[0,0],[0.1,30],[0.2,30],[0.4,0]];syncUI();restart();D('slope')},'pri');
+  bt(b,'Random graph',()=>{const st=phiSnap();pts=[];for(let i=0;i<=P.nseg;i++)pts.push([i*P.T/P.nseg,st*Math.floor(Math.random()*(P.maxPhi/st+1))]);
+   if(pts.every(p=>p[1]===pts[0][1]))pts[1][1]=pts[1][1]>=P.maxPhi/2?0:Math.floor(P.maxPhi/st)*st;restart()});
+  bt(b,'Clear',()=>{pts=[];for(let i=0;i<=P.nseg;i++)pts.push([i*P.T/P.nseg,0]);restart()});
+  g.appendChild(h('div','note','Drag the blue corner points. They snap to 0.05 s and 5×10⁻³ Wb.'));
+  g=grp(root,'Playback');
+  sl(g,P,'spd','Cursor speed',0.02,1,0.01,'s per s');
+  const b2=brow(g);
+  bt(b2,'Step to next segment',()=>{const i=(segAt(S.cur)+1)%nseg();S.cur=pts[i][0]+1e-4;S.maxCur=S.cur;S.hold=0;if(i===0)S.maxCur=S.cur});
+  bt(b2,'↻ Replay sweep',restart)},
+ reset(){Object.assign(S,fresh())},
+ step(dt,raw){
+  if(S.cur<P.T){S.cur=Math.min(P.T,S.cur+P.spd*dt);S.hold=0}
+  else if(dt>0){S.hold+=dt;if(S.hold>1.4)restart()}
+  S.maxCur=Math.max(S.maxCur,S.cur);
+  S.seg=clamp(segAt(S.cur),0,nseg()-1);S.kind=kindOf(S.seg);
+  if(dt>0){if(S.kind==='flat')D('flat');if(S.kind==='rising')S.sr=true;if(S.kind==='falling')S.sf=true;if(S.sr&&S.sf)D('upm')}
+  S.needle+=(clamp(emfOf(S.seg)/emfMax(),-1,1)-S.needle)*(1-Math.exp(-raw*10))},
+ ptr(t,x,y){
+  if(t==='down'){S.drag=-1;for(let i=0;i<pts.length;i++){const q=pp(i);if(Math.hypot(x-q[0],y-q[1])<20){S.drag=i;
+    S.old={};[i-1,i].forEach(j=>{if(j>=0&&j<nseg())S.old[j]=Math.abs(slopeOf(j))});break}}}
+  else if(t==='move'&&S.drag>=0){
+   const i=S.drag;let tt=(x-GX)/GW*P.T,ph=(GY+GH-y)/GH*top();
+   ph=clamp(Math.round(ph/phiSnap())*phiSnap(),0,P.maxPhi);
+   if(i>0&&i<pts.length-1){tt=Math.round(tt/0.05)*0.05;tt=clamp(tt,pts[i-1][0]+0.005,pts[i+1][0]-0.005)}else tt=pts[i][0];
+   pts[i]=[tt,ph];S.maxCur=Math.min(S.maxCur,S.cur)}
+  else if(t==='up'&&S.drag>=0){
+   Object.keys(S.old||{}).forEach(j=>{if(Math.abs(slopeOf(+j))>S.old[j]*1.2+1e-9)D('steep')});S.drag=-1}},
+ draw(){
+  const i=S.seg,e=emfOf(i),phiNow=interp(S.cur);
+  // coil + magnet whose position follows Φ
+  const cx=160,cy=395,n=clamp(Math.round(4+P.N/1000*8),4,12),frac=clamp(phiNow/P.maxPhi,0,1),my=lerp(120,392,frac);
+  lal('Φ = '+(+phiNow.toFixed(1))+' ×10⁻³ Wb',cx,36,22,C.blue);txt('N = '+P.N+' turns',cx,62,14,C.muted);
+  const top0=cy-48,span=96,sp=span/n;
+  for(let k=0;k<n;k++){const yy=top0+(k+0.5)*sp;X.beginPath();X.ellipse(cx,yy,62,12,0,PI,2*PI);X.strokeStyle=C.muted;X.lineWidth=2.5;X.stroke()}
+  rectI(cx-20,my-60,40,120,'rgba(217,48,37,.28)',C.blue,5);
+  X.fillStyle='rgba(31,79,216,.3)';X.fillRect(cx-20,my-60,40,60);X.lineWidth=3;X.strokeStyle=C.blue;X.strokeRect(cx-17,my-57,34,54);X.strokeStyle=C.red;X.strokeRect(cx-17,my+3,34,54);
+  strokeInk(4);X.strokeRect(cx-20,my-60,40,120);line(cx-20,my,cx+20,my,C.ink,3);
+  lal('N',cx,my-30,26,C.ink);lal('S',cx,my+30,26,C.ink);
+  for(let k=0;k<n;k++){const yy=top0+(k+0.5)*sp;X.beginPath();X.ellipse(cx,yy,62,12,0,0,PI);X.strokeStyle=C.ink;X.lineWidth=5;X.stroke()}
+  polyline([[cx-62,cy+34],[70,cy+34],[70,515],[117,515]],C.ink,4);polyline([[cx+62,cy+34],[250,cy+34],[250,515],[203,515]],C.ink,4);
+  dial(cx,528,46,S.needle);
+  txt('emf = '+fv(e)+' V',cx,468,17,Math.abs(e)>1e-9?C.orange:C.muted);
+  phiPlot(GX,GY,GW,GH,true);
+  stepPlot(GX,GY+GH+54,GW,150,true);
+  txt('Φ–t graph (drag the corners)',GX,GY-30,14,C.muted,'left')},
+ eqs(){const i=S.seg,dphi=(pts[i+1][1]-pts[i][1])*1e-3,dtt=pts[i+1][0]-pts[i][0],k=S.kind;
+  let sum=0;for(let j=0;j<nseg();j++)sum+=emfOf(j)*(pts[j+1][0]-pts[j][0]);
+  const rhs=-P.N*(pts[pts.length-1][1]-pts[0][1])*1e-3;
+  return[
+  {h:'ΔΦ/Δt = (Φ₂ − Φ₁)/(t₂ − t₁) = '+fv(dphi,3)+' / '+fv(dtt,2)+' = <b>'+fv(slopeOf(i),3)+' Wb/s</b>',tip:'The slope of the current Φ–t segment.',on:true},
+  {h:'emf = −N·ΔΦ/Δt = −'+P.N+' × ('+fv(slopeOf(i),3)+') = <b>'+fv(emfOf(i))+' V</b>',tip:'Faraday + Lenz applied to the segment under the cursor.',on:true},
+  {h:'Rising Φ → negative emf ; falling Φ → positive emf ; flat Φ → emf = 0<br><small>now: <b>'+k+'</b></small>',tip:'The minus sign of Lenz\'s law: the induced emf opposes the change of flux.',on:true},
+  {h:'Steeper slope → bigger |emf|',tip:'Same ΔΦ in a shorter Δt → larger slope → larger emf.',on:false},
+  {h:'Area check: Σ emf·Δt = '+fv(sum,2)+' V·s ; −N(Φ<sub>end</sub> − Φ<sub>start</sub>) = <b>'+fv(rhs,2)+'</b>',tip:'Adding up emf × Δt over all segments gives −N times the total change of flux.',on:false}]},
+ cards(){const i=S.seg;return[['Current segment',(i+1)+' · '+S.kind,''],['ΔΦ',fv((pts[i+1][1]-pts[i][1])*1e-3,3),'Wb'],['Δt',fv(pts[i+1][0]-pts[i][0]),'s'],['Slope ΔΦ/Δt',fv(slopeOf(i),3),'Wb/s'],['emf',fv(emfOf(i)),'V']]},
+ graph(w,hh){const L=84,R=24,H1=Math.floor((hh-26-30-46)*0.4),H2=hh-26-30-46-H1;
+  phiPlot(L,26,w-L-R,H1,false);stepPlot(L,26+H1+30,w-L-R,H2,false)}
+ }}});
+
+/* =====================================================================
+   TAB 5 · Falling Magnet & Rings (Lenz in action)
+   ===================================================================== */
+TABS.push({id:'t5',name:'5 · Falling Magnet & Rings',title:'Falling Magnet & Rings: Lenz in action',cap:'Lecture p. 25',
+disc:[['open','Open ring = free fall','No closed path → no induced current → no opposing force.'],
+ ['brake','Closed ring brakes','The magnet falling through the closed ring lands later.'],
+ ['both','Opposes both ways','Repulsion on entering AND attraction on leaving: both act upward, against the fall.'],
+ ['leave','Leaving pulse is bigger','The magnet is faster when it leaves, so the negative emf pulse is taller and narrower.'],
+ ['lowr','Lower R, stronger brake','Smaller ring resistance → larger current → larger opposing force.']],
+make(){
+ const P={H:1,str:2,R:1};
+ const g=9.8,m=0.05,SIG=0.15,PHI0=0.05,hr=1.8,PX=100,GY=490,XO=250,XC=650;
+ const mk=()=>({h:hr+1,v:0,land:false,t:0});
+ const fresh=()=>({run:false,t:0,o:mk(),c:mk(),win:'',emf:0,I:0,F:0,a:g,hist:[],pk:{pos:0,tp:0,neg:0,tn:0},tcen:null,cph:0,slowIn:false,emfO:0,wasPos:false});
+ const S=fresh(),tg={force:true,fl:false},ui={};
+ function drop(){const k=fresh();Object.assign(S,k);S.o.h=S.c.h=hr+P.H;S.run=true}
+ return{tg,toggles:[['force','Show force arrows'],['fl','Show field lines']],
+ build(root){
+  let gp=grp(root,'Drop');
+  sl(gp,P,'H','Drop height',0.5,2,0.1,'m');sl(gp,P,'str','Magnet strength',1,3,0.1,'×');
+  gp=grp(root,'Closed ring');
+  sl(gp,P,'R','Ring resistance R',0.1,10,0.1,'Ω');
+  gp.appendChild(h('div','note','Low R → strong current → strong braking force.'));
+  gp=grp(root,'Run');const b=brow(gp);bt(b,'Drop both',drop,'pri');bt(b,'Reset',()=>{Object.assign(S,fresh())})},
+ reset(){Object.assign(S,fresh())},
+ step(dt,raw){
+  if(!S.run){S.o.h=S.c.h=hr+P.H}
+  else{
+   S.t+=dt;const n=Math.max(1,Math.ceil(dt/0.004)),hs=dt/n;
+   for(let i=0;i<n&&dt>0;i++){
+    const o=S.o;if(!o.land){o.v+=g*hs;o.h-=o.v*hs;o.t+=hs;if(o.h<=0.32){o.h=0.32;o.land=true}}
+    const c=S.c;if(!c.land){const z=c.h-hr,dp=-(z/(SIG*SIG))*PHI0*P.str*Math.exp(-z*z/(2*SIG*SIG)),k=dp*dp/P.R;
+     c.v=(c.v+g*hs)/(1+k*hs/m);c.h-=c.v*hs;c.t+=hs;if(c.h<=0.32){c.h=0.32;c.land=true}}
+   }
+   if((S.o.land||S.c.land)&&!S.win)S.win=S.o.land&&S.c.land?'tie':S.o.land?'open':'closed';
+  }
+  // live values for the closed ring
+  const c=S.c,o=S.o,z=c.h-hr,e2=Math.exp(-z*z/(2*SIG*SIG));
+  S.emf=(S.run&&!c.land)?(z/(SIG*SIG))*PHI0*P.str*e2*c.v:0;
+  S.I=S.emf/P.R;const dp=(z/(SIG*SIG))*PHI0*P.str*e2;S.F=(S.run&&!c.land)?dp*dp/P.R*c.v:0;S.a=g-S.F/m;
+  const zo=o.h-hr;S.emfO=(S.run&&!o.land)?(zo/(SIG*SIG))*PHI0*P.str*Math.exp(-zo*zo/(2*SIG*SIG))*o.v:0;
+  S.cph+=sgn(S.emf)*3*dt;
+  if(S.run&&dt>0&&!c.land){S.hist.push([S.t,S.emf]);
+   if(S.emf>S.pk.pos){S.pk.pos=S.emf;S.pk.tp=S.t}if(S.emf<S.pk.neg){S.pk.neg=S.emf;S.pk.tn=S.t}
+   if(S.tcen===null&&z<=0)S.tcen=S.t}
+  // discoveries
+  if(S.run){
+   if(S.o.h<hr-0.35)D('open');
+   if(G.slow&&z>0.1&&z<0.45)S.slowIn=true;
+   if(G.slow&&S.slowIn&&z<-0.1&&z>-0.5&&!c.land)D('both');
+   if(c.land){if(P.R<=0.2)D('lowr');if(-S.pk.neg>S.pk.pos)D('leave');if(o.land&&c.t-o.t>0.005)D('brake')}}
+ },
+ draw(){
+  const c=S.c,o=S.o;
+  hatch(0,GY,900,50,14);line(0,GY,900,GY,C.ink,5);
+  const tube=(x,open,mg)=>{
+   const my=GY-mg.h*PX,ry=GY-hr*PX;
+   // tube
+   X.fillStyle='rgba(31,79,216,.07)';X.fillRect(x-50,80,100,410);strokeInk(3);X.strokeRect(x-50,80,100,410);
+   // stopwatch + tag
+   rectI(x-62,8,124,38,C.card,C.blue,4);lal('t = '+mg.t.toFixed(2)+' s',x,28,24,C.ink);
+   if(S.win&&((S.win==='open'&&open)||(S.win==='closed'&&!open)||S.win==='tie')){rectI(x-48,50,96,22,C.orange,null);txt(S.win==='tie'?'TIE':'WINNER',x,61,14,'#111')}
+   rectI(x-85,498,170,28,C.card,null);txt(open?'OPEN ring (cut)':'CLOSED ring',x,512,15);
+   // ring back half
+   X.beginPath();X.ellipse(x,ry,64,15,0,PI,2*PI);X.strokeStyle=C.ink;X.lineWidth=8;X.stroke();
+   // field lines
+   if(tg.fl){dash(true);X.strokeStyle=C.blue;X.lineWidth=2;[[44,52],[70,86]].forEach(a=>{X.beginPath();X.ellipse(x,my,a[0],a[1],0,0,2*PI);X.stroke()});dash(false)}
+   // magnet
+   X.fillStyle=C.blue;X.fillRect(x-13+4,my-32+4,26,64);
+   X.fillStyle='rgba(31,79,216,.3)';X.fillRect(x-13,my-32,26,32);X.fillStyle='rgba(217,48,37,.3)';X.fillRect(x-13,my,26,32);
+   strokeInk(4);X.strokeRect(x-13,my-32,26,64);line(x-13,my,x+13,my,C.ink,3);lal('N',x,my-16,20,C.ink);lal('S',x,my+16,20,C.ink);
+   // ring front half
+   X.strokeStyle=C.ink;X.lineWidth=8;
+   if(open){X.beginPath();X.ellipse(x,ry,64,15,0,0,PI/2-0.3);X.stroke();X.beginPath();X.ellipse(x,ry,64,15,0,PI/2+0.3,PI);X.stroke();
+    txt('cut',x,ry+30,13,C.red)}
+   else{X.beginPath();X.ellipse(x,ry,64,15,0,0,PI);X.stroke()}
+   // current arrows + induced poles (closed ring only)
+   if(!open&&Math.abs(S.I)>0.004){
+    for(let k=0;k<6;k++){const a=S.cph+k*PI/3,ex=x+64*Math.cos(a),ey=ry+15*Math.sin(a),dir=sgn(S.emf),tx=-64*Math.sin(a)*dir,ty=15*Math.cos(a)*dir,an=Math.atan2(ty,tx);
+     X.save();X.translate(ex,ey);X.rotate(an);X.beginPath();X.moveTo(9,0);X.lineTo(-5,-7);X.lineTo(-5,7);X.closePath();X.fillStyle=C.orange;X.fill();strokeInk(2);X.stroke();X.restore()}
+    const enter=S.emf>0;
+    lalo(enter?'S':'N',x+92,ry-24,30,C.orange);lalo(enter?'N':'S',x+92,ry+28,30,C.orange);
+    txt(enter?'Repulsion':'Attraction',x+92,ry+58,14,C.orange)}
+   if(open){txt('emf, but no current',x+92,ry-6,14,C.muted);txt('I = 0',x+92,ry+14,14,C.muted)}
+   // arrows
+   if(mg.v>0.05&&!mg.land)arrow(x-34,my,x-34,my+Math.min(90,mg.v*12),C.blue,5,'v',x-34,my-42);
+   if(tg.force&&!open&&S.F>0.01)arrow(x+34,my,x+34,my-Math.min(95,S.F/(m*g)*80+8),C.orange,7,'F',x+50,my-Math.min(95,S.F/(m*g)*80+8)-4);
+   if(tg.force&&open&&S.run&&!mg.land)txt('F = 0',x+50,my-6,14,C.muted);
+  };
+  tube(XO,true,o);tube(XC,false,c);
+  txt('Both magnets are released together from the same height',450,452,14,C.muted);
+  if(S.win&&S.win!=='tie')txt((S.win==='open'?'Open':'Closed')+' ring magnet lands first',450,472,16,C.orange);
+ },
+ eqs(){const c=S.c,o=S.o;
+  return[
+  {h:'Open ring: I = 0 → F<sub>Lenz</sub> = 0 → <b>a = g = 9.80 m/s²</b>',tip:'No closed loop → no current → no magnetic force on the magnet → free fall.',on:S.run&&!o.land},
+  {h:'Closed ring: emf = −N·ΔΦ/Δt (N = 1) = <b>'+fv(S.emf)+' V</b>',tip:'Flux through the ring changes as the magnet passes, so an emf is induced (positive while entering, negative while leaving).',on:Math.abs(S.emf)>0.003},
+  {h:'I = emf/R = '+fv(S.emf)+' / '+P.R.toFixed(1)+' = <b>'+fv(S.I,3)+' A</b>',tip:'Ohm\'s law in the closed ring. Smaller R → bigger current.',on:Math.abs(S.emf)>0.003},
+  {h:'F<sub>Lenz</sub> opposes the motion (upward) → a = g − F/m = 9.8 − '+fv(S.F,3)+'/0.05 = <b>'+fv(S.a)+' m/s²</b>',f:true,tip:'Lenz: the induced current always opposes the change, so the force on the magnet points up both when it enters (repulsion) and when it leaves (attraction).',on:S.F>0.01},
+  {h:'Fall time: t<sub>open</sub> = <b>'+fv(o.t)+' s</b> , t<sub>closed</sub> = <b>'+fv(c.t)+' s</b>',tip:'Live stopwatch values; the closed ring takes longer.',on:S.run}]},
+ cards(){const c=S.c,o=S.o,both=o.land&&c.land;
+  return[['v (open magnet)',fv(o.v),'m/s'],['v (closed magnet)',fv(c.v),'m/s'],['emf closed ring',fv(S.emf),'V'],['I closed ring',fv(S.I,3),'A'],
+  ['Δt landing difference',both?fv(c.t-o.t,3):(S.run?'…':'—'),'s']]},
+ graph(w,hh){const L=76,R=24,T=34,B=44;
+  const tf=Math.sqrt(2*(P.H+hr-0.32)/g),xmax=Math.max(tf*1.25,S.c.t*1.05,0.5);
+  let pm=Math.max(S.pk.pos,-S.pk.neg,0.05);const yr=nice(pm*1.25);
+  const ax=axes(L,T,w-L-R,hh-T-B,0,xmax,-yr,yr,{xl:'time t (s)',yl:'emf in the CLOSED ring (V)',dx:2});
+  X.save();X.beginPath();X.rect(L,T-6,w-L-R,hh-T-B+12);X.clip();series(S.hist,ax,C.blue,3.5);X.restore();
+  const mark=(t,lab)=>{if(t==null||!S.run)return;dash(true);line(ax.X(t),T,ax.X(t),hh-B,C.orange,2);dash(false);txt(lab,ax.X(t),T+12,13,C.orange)};
+  if(S.pk.pos>0)mark(S.pk.tp,'entering');mark(S.tcen,'centre');if(S.pk.neg<0)mark(S.pk.tn,'leaving')}
+ }}});
+
+/* =====================================================================
+   TAB 6 · Rotating Coil — Average Induced emf
+   ===================================================================== */
+TABS.push({id:'t6',name:'6 · Rotating Coil (Avg emf)',title:'Rotating Coil: average induced emf',cap:'Lecture p. 26–31',
+disc:[['full','A full turn averages zero','After 1 complete cycle Φ returns to its start value → ΔΦ = 0 → emf_avg = 0.'],
+ ['qh','Quarter = half (from normal)','¼ and ½ cycle from the Normal position both give 4NBAf.'],
+ ['three','Three quarters is smaller','¾ cycle gives (4/3)NBAf: the same |ΔΦ| = BA is spread over a longer time.'],
+ ['start','Start position matters','½ cycle from the Parallel position gives zero (Φ: 0 → 0).'],
+ ['fast','Faster spin, bigger emf','emf_avg ∝ f: a faster spin gives a bigger average emf.'],
+ ['dyn','Real dynamo numbers','1000 rev/s turns a small coil into thousands of volts.']],
+make(){
+ const P={N:100,Acm:50,B:0.5,f:0.5,start:'normal',L:5,W:10};
+ const fresh=()=>({phase:0,mode:'idle',t:0});
+ const S=Object.assign(fresh(),{over:null,frac:0.25,seen:{},note:''}),tg={fl:true,inst:false},ui={};
+ const fCalc=()=>S.over!=null?S.over:P.f;
+ const fAnim=()=>S.over!=null?(S.over>1?0.5:S.over):P.f;
+ const a0=()=>P.start==='normal'?PI/2:0;
+ const A=()=>P.Acm*1e-4;
+ const phiAt=ph=>{const v=P.B*A()*Math.sin(a0()+ph);return Math.abs(v)<1e-12?0:v};
+ function calc(){const T=1/fCalc(),q=S.frac,pe=q*2*PI,Ps=phiAt(0),Pe=phiAt(pe),d=Pe-Ps,dtt=q*T,emf=Math.abs(d)<1e-12?0:-P.N*d/dtt;
+  return{T,q,pe,Ps,Pe,d,dtt,emf,f:fCalc(),w:2*PI*fCalc(),k4:4*P.N*P.B*A()*fCalc()}}
+ function go(q){S.frac=q;S.phase=0;S.mode='frac';
+  if(q===1)D('full');if(q===0.75)D('three');
+  if(P.start==='normal'&&(q===0.25||q===0.5)){S.seen[q]=1;if(S.seen[0.25]&&S.seen[0.5])D('qh')}
+  if(P.start==='parallel'&&q===0.5)D('start');
+  if(S.over==null&&P.f>=4)D('fast')}
+ let noteEl=null;
+ function preset(o,note){
+  Object.assign(P,o.p);S.over=o.f;P.start=o.p.start;S.note=note;if(noteEl)noteEl.textContent=note;
+  ['N','Acm','B','L','W'].forEach(k=>ui[k].set(P[k]));ui.f.show(String(o.f));ui.start.set(P.start);go(o.q)}
+ return{tg,toggles:[['fl','Show field lines'],['inst','Show instantaneous emf curve']],
+ build(root){
+  let g=grp(root,'Coil');
+  ui.N=sl(g,P,'N','Number of turns N',1,500,1,'turns',()=>{S.over=S.over});
+  ui.Acm=sl(g,P,'Acm','Area A',10,1000,1,'cm²');
+  ui.L=sl(g,P,'L','Length (A = L × W)',1,40,1,'cm',()=>{P.Acm=clamp(P.L*P.W,10,1000);ui.Acm.set(P.Acm)});
+  ui.W=sl(g,P,'W','Width',1,40,1,'cm',()=>{P.Acm=clamp(P.L*P.W,10,1000);ui.Acm.set(P.Acm)});
+  ui.B=sl(g,P,'B','Field B',0.1,1,0.05,'T');
+  g=grp(root,'Rotation');
+  ui.f=sl(g,P,'f','Frequency f',0.1,5,0.1,'Hz',()=>{S.over=null;S.note=''});
+  g.appendChild(h('div','note','Slow on purpose so you can follow it. The real dynamo example spins at 1000 rev/s.'));
+  ui.start=seg(g,P,'start',[['normal','Normal position'],['parallel','Parallel position']],()=>{S.phase=0;S.mode='idle'});
+  g=grp(root,'Fraction');
+  const b=brow(g);
+  [['¼',0.25],['½',0.5],['¾',0.75],['1 cycle',1]].forEach(a=>bt(b,a[0],()=>go(a[1]),'pri'));
+  bt(b,'Free spin',()=>{S.mode='free';S.phase=0});
+  g=grp(root,'Worked examples');
+  const b2=brow(g);
+  bt(b2,'Dynamo 1',()=>{preset({p:{N:420,Acm:50,B:0.4,L:5,W:10,start:'normal'},f:1000,q:0.25},'Dynamo 1: coil 5 cm × 10 cm, N = 420, B = 0.4 T, f = 1000 rev/s, from Normal. Try ¼ → 3360 V, ¾ → 1120 V, ½ → 3360 V, 1 → 0.');D('dyn')});
+  bt(b2,'Dynamo 2',()=>{preset({p:{N:20,Acm:50,B:5,L:5,W:10,start:'parallel'},f:0.05,q:0.5},'Dynamo 2: A = 50 cm², N = 20, B = 5 T, half a cycle in 10 s (f = 0.05 Hz), from Parallel. ¼ → 4BAfN, ½ → 0.')});
+  noteEl=h('div','note','Pick a preset – the animation is slowed; the maths uses the real f.');g.appendChild(noteEl)},
+ reset(){const o=S.over,f=S.frac;Object.assign(S,fresh());S.over=o;S.frac=f},
+ step(dt,raw){
+  S.t+=dt;const c=calc(),w=2*PI*fAnim();
+  if(S.mode==='frac'){S.phase+=w*dt;if(S.phase>=c.pe){S.phase=c.pe;S.mode='done'}}
+  else if(S.mode==='free'){S.phase+=w*dt}},
+ draw(){
+  const c=calc(),cx=450,cy=290,al0=a0(),ph=S.phase,al=al0+ph;
+  // fraction label strip
+  [['¼',0.25],['½',0.5],['¾',0.75],['1 cycle',1]].forEach((a,i)=>{const sel=Math.abs(S.frac-a[1])<1e-9;rectI(190+i*120,12,108,34,sel?C.blue:C.card,sel?C.ink:C.blue,4);txt(a[0],244+i*120,30,18,sel?'#fff':C.ink)});
+  // poles + field
+  rectI(70,160,150,260,C.blue,C.ink,6);rectI(680,160,150,260,C.blue,C.ink,6);lal('N',145,290,90,'#fff');lal('S',755,290,90,'#fff');
+  if(tg.fl){dash(true);for(let i=0;i<7;i++){const y=185+i*(210/6);line(222,y,678,y,C.blue,2.5)}dash(false);
+   for(let i=0;i<7;i++){const y=185+i*(210/6);for(const ax of[330,570]){X.beginPath();X.moveTo(ax+9,y);X.lineTo(ax-5,y-7);X.lineTo(ax-5,y+7);X.closePath();X.fillStyle=C.blue;X.fill()}}}
+  txt('B  →',450,148,17,C.blue);
+  // swept sector
+  const Lh=(60+100*Math.sqrt(P.Acm/1000))/2;
+  if(ph>0.001){X.beginPath();X.moveTo(cx,cy);X.arc(cx,cy,Lh+22,al0,al0+ph);X.closePath();X.fillStyle='rgba(31,79,216,.2)';X.fill();
+   X.beginPath();X.arc(cx,cy,Lh+22,al0,al0+ph);X.strokeStyle=C.orange;X.lineWidth=4;X.stroke()}
+  dash(true);X.beginPath();X.arc(cx,cy,Lh,0,2*PI);X.strokeStyle=C.blue;X.lineWidth=1.5;X.stroke();dash(false);
+  // coil bar (top view)
+  const vx=Math.cos(al)*Lh,vy=Math.sin(al)*Lh;
+  line(cx-vx+5,cy-vy+5,cx+vx+5,cy+vy+5,C.blue,14);line(cx-vx,cy-vy,cx+vx,cy+vy,C.ink,16);line(cx-vx,cy-vy,cx+vx,cy+vy,'#c3c8d4',9);
+  circ(cx-vx,cy-vy,8,C.card,3);circ(cx+vx,cy+vy,8,C.card,3);circ(cx+vx,cy+vy,2.5,C.ink,0);
+  line(cx-vx-4,cy-vy-4,cx-vx+4,cy-vy+4,C.ink,2);line(cx-vx-4,cy-vy+4,cx-vx+4,cy-vy-4,C.ink,2);
+  circ(cx,cy,6,C.ink,0);txt('axis',cx+14,cy+16,12,C.muted,'left');
+  txt('coil (top view)',cx,cy+Lh+44,14,C.muted);
+  // front view inset
+  rectI(700,40,160,104,C.card,C.blue,4);txt('front view',780,54,12,C.muted);
+  const fw=Math.max(Math.abs(Math.cos(al))*60,4);X.fillStyle='rgba(31,79,216,.22)';X.fillRect(780-fw/2,66,fw,66);strokeInk(4);X.strokeRect(780-fw/2,66,fw,66);
+  // info
+  const phiNow=phiAt(ph);
+  txt('Start: '+(P.start==='normal'?'Normal position (plane ⟂ B, Φ = BA)':'Parallel position (plane ∥ B, Φ = 0)'),450,462,15);
+  txt('swept: '+(ph/(2*PI)).toFixed(2)+' cycle   ·   Φ now = '+fv(phiNow,3)+' Wb',450,486,15,C.blue);
+  if(S.over!=null)txt('Animation slowed — real f = '+S.over+' Hz',450,512,16,C.orange);
+  else if(S.mode==='free')txt('Free spin — f = '+P.f+' Hz',450,512,15,C.muted);
+ },
+ eqs(){const c=calc(),deg=x=>Math.round((x*180/PI)%360*100)/100;
+  const w=c.w,inst=S.mode==='free'?(P.start==='normal'?P.N*P.B*A()*w*Math.sin(S.phase):-P.N*P.B*A()*w*Math.cos(S.phase)):0;
+  return[
+  {h:'T = 1/f = 1/'+fv(c.f,2)+' = <b>'+fv(c.T,3)+' s</b>',tip:'Period: the time for one full turn.',on:true},
+  {h:'Φ<sub>start</sub> = BA·sinθ = '+fv(P.B,2)+' × '+fv(A(),4)+' × sin'+deg(a0())+'° = <b>'+fv(c.Ps,3)+'</b> Wb<br>Φ<sub>end</sub> = BA·sin'+deg(a0()+c.pe)+'° = <b>'+fv(c.Pe,3)+'</b> Wb',tip:'θ is the angle between B and the coil PLANE. Normal position θ = 90°, parallel position θ = 0.',on:true},
+  {h:'emf<sub>avg</sub> = −N·ΔΦ/Δt = −'+P.N+' × '+fv(c.d,3)+' / ('+c.q+' × '+fv(c.T,3)+') = <b>'+fv(c.emf)+' V</b>',tip:'Average emf over the chosen fraction of a cycle: Δt = fraction × T.',on:true},
+  {h:'Shortcut: ¼ → 4NBAf ; ½ → 4NBAf (Normal) or 0 (Parallel) ; ¾ → (4/3)NBAf ; 1 → 0<br><small>4NBAf = <b>'+fv(c.k4,2)+'</b> V</small>',tip:'Quarter cycle: |ΔΦ| = BA in T/4 → 4NBAf. Half cycle from Normal: ΔΦ = 2BA in T/2 → 4NBAf. Three quarters: BA in 3T/4 → (4/3)NBAf.',on:false},
+  {h:S.mode==='free'?'Instantaneous: emf = NBAω·'+(P.start==='normal'?'sin(ωt)':'(−cos ωt)')+' = '+fv(P.N*P.B*A()*w,2)+' × … = <b>'+fv(inst,2)+' V</b>':'<small>Free spin only: emf = NBAω·sin(ωt) from Normal (Φ = BA·cos ωt), ω = 2πf = '+fv(w,2)+' rad/s</small>',tip:'For comparison: the instantaneous emf is a sine wave; the average over a fraction of a cycle is what the lecture asks for.',on:S.mode==='free'}]},
+ cards(){const c=calc();return[['T',fv(c.T,3),'s'],['Φ start',fv(c.Ps,3),'Wb'],['Φ end',fv(c.Pe,3),'Wb'],['ΔΦ',fv(c.d,3),'Wb'],['emf avg',fv(c.emf),'V']]},
+ graph(w,hh){
+  const c=calc(),L=84,R=90,T=36,B=46,H=hh-T-B,W=w-L-R,BA=P.B*A(),ym=BA*1.2;
+  const emR=nice(tg.inst?Math.max(c.w*P.N*BA,Math.abs(c.emf))*1.15:Math.max(Math.abs(c.emf),c.k4)*1.4);
+  const ax=axes(L,T,W,H,0,360,-ym,ym,{xl:'rotation angle (°)',yl:'Φ (Wb)  — left axis   |   emf (V) — right axis',dx:0,nx:8,ny:4});
+  const Yr=v=>T+H/2-v/emR*(H/2);
+  for(let j=0;j<=4;j++)txt(tk(emR*(1-j/2)),L+W+8,T+H*j/4,12,C.orange,'left');
+  // shaded interval
+  X.fillStyle='rgba(31,79,216,.16)';X.fillRect(ax.X(0),T,ax.X(c.q*360)-ax.X(0),H);
+  // Φ curve
+  const pts=[];for(let a=0;a<=360;a+=3)pts.push([a,phiAt(a*PI/180)]);series(pts,ax,C.blue,4);
+  if(tg.inst){const ip=[];for(let a=0;a<=360;a+=3){const ph=a*PI/180;ip.push([ax.X(a),Yr(P.start==='normal'?P.N*BA*c.w*Math.sin(ph):-P.N*BA*c.w*Math.cos(ph))])}
+   dash(true);polyline(ip,C.orange,2.5);dash(false)}
+  circ(ax.X(0),ax.Y(c.Ps),6,C.card,3);circ(ax.X(c.q*360),ax.Y(c.Pe),6,C.blue,3);
+  // average emf bar (right scale)
+  const yb=Yr(c.emf);line(ax.X(0),yb,ax.X(c.q*360),yb,C.ink,11);line(ax.X(0),yb,ax.X(c.q*360),yb,C.orange,6);
+  txt('emf_avg = '+fv(c.emf)+' V',ax.X(c.q*360/2)+(c.q<0.3?60:0),yb+(c.emf>=0?-16:18),14,C.orange);
+  // moving marker
+  const cur=((S.phase*180/PI)%360+360)%360;if(S.mode!=='idle'){const px=ax.X(S.mode==='done'?c.q*360:cur);line(px,T,px,T+H,C.ink,2);circ(px,ax.Y(phiAt(S.mode==='done'?c.pe:S.phase)),6,C.orange,3)}}
+ }}});
+
+/* =====================================================================
+   BOOTSTRAP
+   ===================================================================== */
+function init(){
+ const th=lsGet('l11_theme');setTheme(th==='dark'?'dark':'light');
+ try{const f=JSON.parse(lsGet('l11_found')||'[]');f.forEach(k=>G.found.add(k))}catch(e){}
+ updChip();buildTabs();setTab(0);requestAnimationFrame(loop)}
+init();
+})();
+</script>
+</body>
+</html>
